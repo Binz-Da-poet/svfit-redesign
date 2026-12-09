@@ -1317,14 +1317,22 @@ button, input {
 }
 
 .founder-card {
-  background: var(--bg-dark);
+  position: relative;
+  background: linear-gradient(160deg, #131722 0%, #0b0d12 100%);
   color: #fff;
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-md);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.founder-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(11, 13, 18, 0.35);
+  border-color: rgba(217, 28, 36, 0.45);
 }
 
 .founder-photo-wrap {
@@ -1339,23 +1347,146 @@ button, input {
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  transition: transform 0.5s ease;
+  transition: transform 0.5s ease, opacity 0.25s ease;
 }
 
 .founder-card:hover .founder-photo-wrap img {
-  transform: scale(1.03);
+  transform: scale(1.04);
+}
+
+.founder-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 13, 18, 0.08) 0%, rgba(11, 13, 18, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* Animated Floating Model Icons */
+.anim-icon {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(15, 18, 26, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.anim-icon-trophy {
+  top: 12px;
+  right: 12px;
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.45);
+  animation: floatBob 3s ease-in-out infinite;
+}
+
+.anim-icon-barbell {
+  top: 12px;
+  left: 12px;
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.45);
+  animation: pumpTilt 2.6s ease-in-out infinite;
+}
+
+.anim-icon-flame {
+  right: 12px;
+  bottom: 12px;
+  width: auto;
+  height: 30px;
+  padding: 0 10px;
+  gap: 5px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 800;
+  color: #fde68a;
+  background: linear-gradient(135deg, rgba(217, 28, 36, 0.92), rgba(234, 88, 12, 0.92));
+  border-color: rgba(253, 224, 71, 0.5);
+  animation: pulseGlow 2.2s ease-in-out infinite;
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+@keyframes pumpTilt {
+  0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+  50% { transform: translateY(-4px) rotate(8deg) scale(1.08); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 28, 36, 0.55); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(217, 28, 36, 0); }
+}
+
+/* Interactive Photo Switcher Tabs inside each Founder Card */
+.founder-gallery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.founder-photo-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.photo-tab-btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d1d5db;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.photo-tab-btn:hover,
+.photo-tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.founder-yt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fca5a5;
+  white-space: nowrap;
+}
+
+.founder-yt-link:hover {
+  color: #fff;
 }
 
 .founder-role-pill {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
+  left: 12px;
+  bottom: 12px;
+  z-index: 4;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(11, 13, 18, 0.82);
+  background: rgba(11, 13, 18, 0.84);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
   color: #fff;
@@ -1433,8 +1564,8 @@ button, input {
 
 .milestones-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
 .milestone-card {
@@ -1445,11 +1576,18 @@ button, input {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.milestone-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .milestone-img {
+  position: relative;
   aspect-ratio: 16 / 10;
-  background: #eef0f4;
+  background: #141821;
   overflow: hidden;
 }
 
@@ -1458,6 +1596,27 @@ button, input {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
+  transition: transform 0.4s ease;
+}
+
+.milestone-card:hover .milestone-img img {
+  transform: scale(1.05);
+}
+
+.play-pulse-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(217, 28, 36, 0.92);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(217, 28, 36, 0.45);
+  animation: pulseGlow 2.4s ease-in-out infinite;
 }
 
 .milestone-body {
