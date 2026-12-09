@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVFIT GYM — Thực Phẩm Bổ Sung Chuẩn Nhật Bản | Trang Chủ Cải Tiến</title>
+  <meta name="description" content="SVFIT SHOP — Hệ thống phân phối V1 Nutrition, Whey Protein Grass-Fed, Sữa Tăng Cân Mass Gainer sản xuất tại Nhật Bản. Giao nhanh tại Nhật & Việt Nam." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Thông báo khuyến mãi">
+    <div class="container announcement-inner">
+      <div class="announcement-items">
+        <span class="announcement-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          100% Chính Hãng Made in Japan
+        </span>
+        <span class="announcement-dot">•</span>
+        <span class="announcement-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Tư vấn miễn phí: <a href="tel:08088444519">080-8844-4519</a>
+        </span>
+        <span class="announcement-dot hide-sm">•</span>
+        <span class="announcement-item hide-sm">
+          Nhập mã <strong>SVFIT</strong> giảm ngay 10% toàn bộ đơn hàng
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#top" class="brand-logo" aria-label="SVFIT GYM Trang chủ">
+          <img src="https://svfitshop.com/wp-content/uploads/2017/10/23415921_1059175097552737_153738505_n.png" alt="SVFIT GYM Logo" width="88" height="40" />
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#top" class="nav-link active">Trang chủ</a>
+        <a href="#goals" class="nav-link">Mục tiêu</a>
+        <a href="#whey-section" class="nav-link">Whey Protein</a>
+        <a href="#mass-section" class="nav-link">Sữa Tăng Cân</a>
+        <a href="#deals-section" class="nav-link nav-link-hot">Khuyến mãi</a>
+        <a href="#blog-section" class="nav-link">Kiến thức</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Inline Search (Desktop) -->
+        <div class="search-box" id="searchBox">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Tìm Whey, Mass, Combo..." autocomplete="off" aria-label="Tìm kiếm sản phẩm" />
+          <div class="search-dropdown" id="searchDropdown" hidden></div>
+        </div>
+
+        <!-- Store Switcher Pill (Fixes floating JP flag border & cleaner UX) -->
+        <button class="store-pill" id="storeSwitchBtn" type="button" aria-label="Chọn khu vực giao hàng">
+          <span class="flag-badge" id="activeFlag" aria-hidden="true">🇯🇵</span>
+          <span class="store-label" id="activeStoreLabel">Nhật Bản (¥)</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <!-- Wishlist -->
+        <button class="icon-btn" id="wishlistBtn" type="button" aria-label="Sản phẩm yêu thích">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button class="icon-btn cart-trigger" id="cartTriggerBtn" type="button" aria-label="Mở giỏ hàng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge-count badge-accent" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Strip -->
+    <div class="mobile-search-bar container">
+      <div class="search-box search-box-mobile">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="mobileSearchInput" placeholder="Tìm Whey Grass-Fed, Mass Gainer, Combo..." autocomplete="off" aria-label="Tìm kiếm sản phẩm trên điện thoại" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobileNavBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu di động" hidden>
+    <div class="drawer-header">
+      <img src="https://svfitshop.com/wp-content/uploads/2017/10/23415921_1059175097552737_153738505_n.png" alt="SVFIT GYM" height="32" />
+      <button class="icon-btn" id="closeMobileNav" aria-label="Đóng menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#top" class="mobile-nav-link">Trang chủ</a>
+      <a href="#goals" class="mobile-nav-link">Chọn theo mục tiêu</a>
+      <a href="#deals-section" class="mobile-nav-link">Sản phẩm khuyến mãi</a>
+      <a href="#whey-section" class="mobile-nav-link">Whey Protein - Tăng Cơ</a>
+      <a href="#mass-section" class="mobile-nav-link">Sữa Tăng Cân - Mass</a>
+      <a href="#reviews-section" class="mobile-nav-link">Đánh giá khách hàng</a>
+      <a href="#blog-section" class="mobile-nav-link">Chia sẻ & Kiến thức</a>
+      <a href="#footer" class="mobile-nav-link">Liên hệ hỗ trợ</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <p class="muted-label">Khu vực giao hàng</p>
+      <div class="store-toggle-group">
+        <button class="store-opt active" data-store="jp">🇯🇵 Nhật Bản (¥)</button>
+        <button class="store-opt" data-store="vn">🇻🇳 Việt Nam (₫)</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Section (Gymshark / Nike High-Contrast Studio Style) -->
+    <section class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            SPECIAL OFFER · SẢN XUẤT TẠI NHẬT BẢN
+          </div>
+          <h1 class="hero-title">
+            GIẢM <span class="text-accent">10%</span><br />
+            TẤT CẢ SẢN PHẨM<br />
+            <span class="hero-title-sub">V1 NUTRITION</span>
+          </h1>
+          <p class="hero-desc">
+            Dòng Whey Protein Grass-Fed &amp; Mass Gainer đạt chứng nhận vệ sinh ATTP Nhật Bản — ít lactose, dễ hấp thu, vị ngon chuẩn gu người Việt.
+          </p>
+
+          <!-- Unified Coupon Ticket (Fixes SVFIT vs SVFITSHOP mismatch + adds copy feedback) -->
+          <div class="coupon-ticket">
+            <div class="coupon-info">
+              <span class="coupon-label">NHẬP MÃ GIẢM 10%</span>
+              <strong class="coupon-code" id="heroCouponCode">SVFIT</strong>
+            </div>
+            <button class="coupon-copy-btn" id="copyCouponBtn" type="button" data-code="SVFIT">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>SAO CHÉP</span>
+            </button>
+          </div>
+
+          <!-- Dual CTAs (Fixes broken MUA NGAY href="/") -->
+          <div class="hero-ctas">
+            <a href="#deals-section" class="btn btn-primary btn-lg">
+              MUA NGAY
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#goals" class="btn btn-outline-light btn-lg">
+              CHỌN THEO MỤC TIÊU
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="stars" aria-label="Đánh giá 4.9 trên 5 sao">★★★★★</div>
+            <span><strong>4.9/5</strong> từ 1,240+ gymer tại Nhật Bản &amp; Việt Nam</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-stage">
+            <img
+              src="https://svfitshop.com/wp-content/uploads/2026/09/v1bg_compressed.png"
+              alt="Bộ 3 hương vị V1 Protein: Dưa lưới, Trà sữa đường đen và Sữa chua"
+              class="hero-product-img"
+              loading="eager"
+            />
+            <div class="floating-spec spec-top">
+              <span class="spec-num">99%</span>
+              <span class="spec-text">Giảm Lactose<br />Êm bụng dễ tiêu</span>
+            </div>
+            <div class="floating-spec spec-bottom">
+              <span class="spec-badge-jp">🇯🇵 MADE IN JAPAN</span>
+              <span class="spec-text">Chứng nhận ATTP Nhật Bản</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Bar (Myprotein / Coolmate pattern) -->
+    <section class="trust-bar" aria-label="Cam kết dịch vụ">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <strong>100% Chính Hãng Nhật</strong>
+            <span>Sản xuất &amp; kiểm định nghiêm ngặt tại Nhật Bản</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <strong>Giao Nhanh 24–48h</strong>
+            <span id="trustShippingNote">Ship toàn Nhật Bản, hỗ trợ COD nhận hàng trả tiền</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <strong>Tư Vấn Dinh Dưỡng 1:1</strong>
+            <span>Đội ngũ HLV SVFIT lên lịch ăn &amp; tập miễn phí</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </div>
+          <div>
+            <strong>Hậu Mãi Minh Bạch</strong>
+            <span>Đổi trả trong 7 ngày nếu lỗi nhà sản xuất</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Goal (Replaces cluttered text-heavy circular category badges) -->
+    <section class="section" id="goals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">CHỌN NHANH THEO NHU CẦU</span>
+            <h2 class="section-title">Mục tiêu tập luyện của bạn là gì?</h2>
+          </div>
+          <a href="#deals-section" class="section-link">Xem tất cả danh mục →</a>
+        </div>
+
+        <div class="goals-grid">
+          <a href="#whey-section" class="goal-card">
+            <div class="goal-media">
+              <img src="https://svfitshop.com/wp-content/uploads/2020/09/V1-PRO-5-800x671.png" alt="Whey Protein tăng cơ nạc" loading="lazy" />
+            </div>
+            <div class="goal-body">
+              <span class="goal-tag">TĂNG CƠ NẠC</span>
+              <h3>Whey Protein</h3>
+              <p>Grass-Fed &amp; Pure Whey giảm 99% lactose</p>
+              <span class="goal-cta">Khám phá <span>→</span></span>
+            </div>
+          </a>
+
+          <a href="#mass-section" class="goal-card">
+            <div class="goal-media">
+              <img src="https://svfitshop.com/wp-content/uploads/2026/06/Anh-dang-web-6-800x671.png" alt="V1 Mass Gainer sữa tăng cân" loading="lazy" />
+            </div>
+            <div class="goal-body">
+              <span class="goal-tag">TĂNG CÂN NHANH</span>
+              <h3>Sữa Tăng Cân</h3>
+              <p>V1 Mass Gainer 3kg giàu calo sạch cho người gầy</p>
+              <span class="goal-cta">Khám phá <span>→</span></span>
+            </div>
+          </a>
+
+          <a href="#deals-section" class="goal-card">
+            <div class="goal-media">
+              <img src="https://svfitshop.com/wp-content/uploads/2026/10/5f43a3db-6a86-4272-aa56-2a6754b646e0-800x800.png" alt="Combo tiết kiệm V1 Nutrition" loading="lazy" />
+            </div>
+            <div class="goal-body">
+              <span class="goal-tag goal-tag-red">TIẾT KIỆM TỚI 15%</span>
+              <h3>Combo Tiết Kiệm</h3>
+              <p>Trọn bộ tăng cân, tăng cơ &amp; phục hồi chuẩn HLV</p>
+              <span class="goal-cta">Khám phá <span>→</span></span>
+            </div>
+          </a>
+
+          <a href="#deals-section" class="goal-card">
+            <div class="goal-media">
+              <img src="https://svfitshop.com/wp-content/uploads/2017/10/Anh-dang-web-15-800x671.png" alt="Phụ kiện và thực phẩm bổ sung khác" loading="lazy" />
+            </div>
+            <div class="goal-body">
+              <span class="goal-tag">PHỤC HỒI &amp; PHỤ KIỆN</span>
+              <h3>EAA+, Vitamin &amp; Shaker</h3>
+              <p>Omega-3, D3K2, ZMA &amp; bình lắc tập gym tiện lợi</p>
+              <span class="goal-cta">Khám phá <span>→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Section 1: Best Sellers & Deals (Balanced 4-column grid, 100% in-stock) -->
+    <section class="section section-alt" id="deals-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker text-accent">ƯU ĐÃI NỔI BẬT</span>
+            <h2 class="section-title">Sản phẩm đang khuyến mãi &amp; Bán chạy</h2>
+          </div>
+          <a href="https://svfitshop.com/cua-hang/" target="_blank" rel="noopener" class="section-link">Xem tất cả sản phẩm →</a>
+        </div>
+        <div class="products-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Product Section 2: Whey Protein (Balanced 4-column grid) -->
+    <section class="section" id="whey-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">TĂNG CƠ · PHỤC HỒI</span>
+            <h2 class="section-title">Whey Protein chuẩn Nhật Bản</h2>
+          </div>
+          <a href="https://svfitshop.com/danh-muc-san-pham/whey-protein/" target="_blank" rel="noopener" class="section-link">Xem tất cả Whey Protein →</a>
+        </div>
+        <div class="products-grid" id="wheyGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3 Brand Value Pillars (Replaces text-heavy infographic images with clean HTML/CSS + SEO) -->
+    <section class="section pillars-section">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker text-accent">VÌ SAO CHỌN V1 NUTRITION?</span>
+          <h2 class="section-title">Tiêu chuẩn chất lượng khác biệt từ Nhật Bản</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-img-wrap">
+              <img src="https://svfitshop.com/wp-content/uploads/2020/09/589423f7-7682-4964-9a18-9e82a0338116-1024x1024.png" alt="Nguồn sữa bò ăn cỏ 100% Grass-Fed từ New Zealand" loading="lazy" />
+            </div>
+            <div class="pillar-content">
+              <span class="pillar-num">01</span>
+              <h3>100% Whey Grass-Fed tinh khiết</h3>
+              <p>Nguồn sữa từ bò ăn cỏ tự nhiên tại New Zealand, không hormone tăng trưởng, đóng gói theo quy chuẩn nhà máy Nhật Bản.</p>
+              <a href="https://svfitshop.com/cua-hang/whey-protein/v1-whey-protein-grass-fed-3kg-100serving-made-in-japan/" target="_blank" rel="noopener" class="pillar-link">Xem V1 Grass-Fed 3kg →</a>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-img-wrap">
+              <img src="https://svfitshop.com/wp-content/uploads/2020/09/42d7ecca-a53e-4993-9268-87f610152e1d-1024x1024.png" alt="Hỗ trợ phục hồi và phát triển cơ bắp sau tập" loading="lazy" />
+            </div>
+            <div class="pillar-content">
+              <span class="pillar-num">02</span>
+              <h3>Hấp thu nhanh, tối ưu sau tập</h3>
+              <p>Giảm tới 99% lactose giúp êm bụng, không nổi mụn, bổ sung chuỗi axit amin thiết yếu cho phục hồi và phát triển cơ bắp.</p>
+              <a href="https://svfitshop.com/cua-hang/whey-protein/v1-pure-whey-protein-1kg-giam-99-lactose-san-xuat-tai-nhat-ban/" target="_blank" rel="noopener" class="pillar-link">Xem V1 Pure Whey 1kg →</a>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-img-wrap">
+              <img src="https://svfitshop.com/wp-content/uploads/2020/09/cdb4df11-d038-4ed5-b778-3929fea115e0-1024x1024.png" alt="Hương vị Dưa lưới, Sữa chua, Trà sữa dễ uống mỗi ngày" loading="lazy" />
+            </div>
+            <div class="pillar-content">
+              <span class="pillar-num">03</span>
+              <h3>Uống ngon – Dễ duy trì mỗi ngày</h3>
+              <p>Hương vị Dưa lưới Nhật, Sữa chua thanh mát và Trà sữa đường đen thơm béo, tan mịn chỉ sau vài giây lắc.</p>
+              <a href="https://svfitshop.com/cua-hang/combo-tiet-kiem/combo-v1-whey-protein-3kg-v1-eaa-ho-tro-tang-co-phuc-hoi/" target="_blank" rel="noopener" class="pillar-link">Xem Combo Tiết Kiệm →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Section 3: Mass Gainer (Balanced 4 in-stock items + optional toggle for OOS) -->
+    <section class="section section-alt" id="mass-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">TĂNG CÂN AN TOÀN · CHO NGƯỜI GẦY</span>
+            <h2 class="section-title">Sữa Tăng Cân – V1 Mass Gainer</h2>
+          </div>
+          <div class="section-head-actions">
+            <label class="oos-toggle">
+              <input type="checkbox" id="toggleOosMass" />
+              <span>Hiện SP tạm hết hàng (3)</span>
+            </label>
+            <a href="https://svfitshop.com/danh-muc-san-pham/sua-tang-can/" target="_blank" rel="noopener" class="section-link">Xem tất cả →</a>
+          </div>
+        </div>
+        <div class="products-grid" id="massGrid"></div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews / Social Proof (NEW section) -->
+    <section class="section" id="reviews-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker text-accent">CỘNG ĐỒNG SVFIT</span>
+            <h2 class="section-title">Khách hàng nói gì về SVFIT?</h2>
+          </div>
+          <div class="rating-pill">
+            <span class="stars">★★★★★</span>
+            <strong>4.9 / 5.0</strong>
+            <span class="muted">(1,240+ đánh giá xác thực)</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="verified-tag">✓ Đã mua hàng</span>
+            </div>
+            <p class="review-text">
+              "Mình hay bị đầy bụng khi uống whey thường nhưng chuyển sang V1 Pure Whey vị sữa chua thì cực kỳ êm bụng, tan nhanh không vón cục. Ship về Osaka đúng 1 ngày là nhận được!"
+            </p>
+            <div class="review-author">
+              <div class="avatar">MT</div>
+              <div>
+                <strong>Minh Tuấn · Osaka</strong>
+                <span>Đã mua: V1 Pure Whey Protein 1kg</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="verified-tag">✓ Đã mua hàng</span>
+            </div>
+            <p class="review-text">
+              "Combo V1 Mass + Omega + D3K2 dùng 2 tháng tăng được 4kg mà không bị tích mỡ bụng nhiều. Các bạn tư vấn bên SVFIT hỗ trợ thực đơn và lịch tập rất có tâm."
+            </p>
+            <div class="review-author">
+              <div class="avatar">ĐH</div>
+              <div>
+                <strong>Đức Huy · Tokyo</strong>
+                <span>Đã mua: Dinh dưỡng cho người gầy</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-top">
+              <div class="stars">★★★★★</div>
+              <span class="verified-tag">✓ Đã mua hàng</span>
+            </div>
+            <p class="review-text">
+              "Mua bịch Grass-Fed 3kg kèm EAA+ tính ra rất kinh tế cho anh em đi làm ở Nhật. Vị dưa lưới thơm thanh, không bị ngọt gắt như mấy hãng Mỹ."
+            </p>
+            <div class="review-author">
+              <div class="avatar">QL</div>
+              <div>
+                <strong>Quốc Long · Nagoya</strong>
+                <span>Đã mua: Combo V1 Whey 3kg + EAA+</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Section (Fixes 2 broken thumbnails with clean real fallbacks) -->
+    <section class="section section-alt" id="blog-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">KIẾN THỨC TẬP LUYỆN &amp; DINH DƯỠNG</span>
+            <h2 class="section-title">Chia sẻ từ SVFIT Shop</h2>
+          </div>
+          <a href="https://svfitshop.com/tin-tuc/" target="_blank" rel="noopener" class="section-link">Xem tất cả bài viết →</a>
+        </div>
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+
+    <!-- Pre-Footer Newsletter Banner -->
+    <section class="newsletter-band">
+      <div class="container newsletter-inner">
+        <div>
+          <span class="section-kicker text-accent">ƯU ĐÃI ĐỘC QUYỀN</span>
+          <h2>Đăng ký nhận mã giảm 10% &amp; lịch Flash Sale</h2>
+          <p>Nhận hướng dẫn dinh dưỡng chuẩn Nhật và thông báo ưu đãi mới nhất từ đội ngũ SVFIT GYM.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Nhập email của bạn..." required aria-label="Địa chỉ email nhận tin" />
+          <button type="submit" class="btn btn-primary">Đăng ký ngay</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Structured columns, no duplicate SVFIT GYM, clean spacing) -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="footer-logo-wrap">
+          <img src="https://svfitshop.com/wp-content/uploads/2017/10/23415921_1059175097552737_153738505_n.png" alt="SVFIT GYM" height="38" />
+        </a>
+        <p class="footer-desc">
+          Hệ thống cung cấp thực phẩm bổ sung thể hình V1 Nutrition chính hãng sản xuất tại Nhật Bản. Đồng hành cùng cộng đồng gymer Việt tại Nhật Bản &amp; Việt Nam.
+        </p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/SVFitt/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook SVFIT GYM">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="tel:08088444519" class="social-btn" aria-label="Gọi Hotline SVFIT">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="mailto:order@svfitshop.com" class="social-btn" aria-label="Email SVFIT">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Thông tin</h4>
+        <ul>
+          <li><a href="https://svfitshop.com/gioi-thieu/" target="_blank" rel="noopener">Giới thiệu SVFIT</a></li>
+          <li><a href="https://svfitshop.com/huong-dan-mua-hang/" target="_blank" rel="noopener">Hướng dẫn mua hàng</a></li>
+          <li><a href="https://svfitshop.com/dieu-khoan-su-dung/" target="_blank" rel="noopener">Điều khoản sử dụng</a></li>
+          <li><a href="https://svfitshop.com/lien-he/" target="_blank" rel="noopener">Liên hệ hỗ trợ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Mua sắm</h4>
+        <ul>
+          <li><a href="https://svfitshop.com/cua-hang/" target="_blank" rel="noopener">Tất cả sản phẩm</a></li>
+          <li><a href="#whey-section">Whey Protein - Tăng Cơ</a></li>
+          <li><a href="#mass-section">Sữa Tăng Cân - Mass</a></li>
+          <li><a href="#deals-section">Combo Tiết Kiệm</a></li>
+          <li><a href="https://svfitshop.com/tai-khoan/" target="_blank" rel="noopener">Tài khoản của tôi</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Liên hệ SVFIT 株式会社</h4>
+        <ul class="contact-list">
+          <li>〒557-0014 大阪府大阪市西成区天下茶屋2-22-14</li>
+          <li>Hotline: <a href="tel:08088444519">080-8844-4519</a></li>
+          <li>Email: <a href="mailto:order@svfitshop.com">order@svfitshop.com</a></li>
+        </ul>
+        <div class="payment-pills">
+          <span>VISA</span>
+          <span>Mastercard</span>
+          <span>JCB</span>
+          <span>COD JP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 SVFIT 株式会社. All rights reserved.</p>
+        <p class="footer-note">UI/UX Redesign Concept — Tham khảo Gymshark, Myprotein, iHerb &amp; Coolmate</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng" hidden>
+    <div class="drawer-header">
+      <h3>Giỏ hàng của bạn <span id="cartDrawerCount">(0)</span></h3>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Đóng giỏ hàng">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer"></div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-coupon-row">
+        <input type="text" id="cartCouponInput" placeholder="Nhập mã giảm giá (VD: SVFIT)" />
+        <button class="btn btn-dark btn-sm" id="applyCartCouponBtn" type="button">Áp dụng</button>
+      </div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <span id="cartSubtotal">¥0</span>
+        </div>
+        <div class="summary-row discount-row" id="cartDiscountRow" hidden>
+          <span>Mã giảm giá (SVFIT -10%)</span>
+          <span id="cartDiscountAmount">-¥0</span>
+        </div>
+        <div class="summary-row total-row">
+          <strong>Tổng cộng</strong>
+          <strong id="cartTotal">¥0</strong>
+        </div>
+      </div>
+      <a href="https://svfitshop.com/thanh-toan/" target="_blank" rel="noopener" class="btn btn-primary btn-block">
+        TIẾN HÀNH THANH TOÁN
+      </a>
+    </div>
+  </aside>
+
+  <!-- Store Selector Modal -->
+  <div class="modal-backdrop" id="storeModal" hidden role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="closeStoreModal" aria-label="Đóng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="section-kicker text-accent">CHỌN KHU VỰC NHẬN HÀNG</span>
+      <h3 id="storeModalTitle">Bạn muốn giao hàng tại đâu?</h3>
+      <p class="modal-desc">Hệ thống sẽ tự động hiển thị đơn vị tiền tệ và phương thức vận chuyển phù hợp.</p>
+      <div class="store-modal-options">
+        <button class="store-choice-btn active" data-choose-store="jp" type="button">
+          <span class="choice-flag">🇯🇵</span>
+          <span class="choice-info">
+            <strong>NHẬT BẢN (JPY ¥)</strong>
+            <small>Giao nhanh 24–48h · Hỗ trợ COD toàn quốc</small>
+          </span>
+          <span class="choice-badge">GỢI Ý</span>
+        </button>
+        <button class="store-choice-btn" data-choose-store="vn" type="button">
+          <span class="choice-flag">🇻🇳</span>
+          <span class="choice-info">
+            <strong>VIỆT NAM (VND ₫)</strong>
+            <small>Chính hãng nội địa Nhật · Giao toàn quốc</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button (Clean safe spacing on mobile) -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Cuộn lên đầu trang" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
