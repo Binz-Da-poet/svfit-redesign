@@ -26,6 +26,7 @@ const I18N = {
     nav_whey: 'Whey Protein',
     nav_mass: 'Sữa Tăng Cân',
     nav_deals: 'Khuyến mãi',
+    nav_story: 'Câu chuyện',
     nav_blog: 'Kiến thức',
     mobile_nav_search: 'Tìm kiếm',
     mobile_nav_cart: 'Giỏ hàng',
@@ -89,6 +90,12 @@ const I18N = {
     mass_title: 'Sữa Tăng Cân – V1 Mass Gainer',
     oos_toggle: 'Hiện SP tạm hết hàng (3)',
     view_all: 'Xem tất cả →',
+    founders_kicker: 'CÂU CHUYỆN NHÀ SÁNG LẬP · SVFIT TEAM',
+    founders_title: 'IFBB Pro Lương Hồng Sơn & Phong 500',
+    founders_read_more: 'Đọc bài báo đầy đủ →',
+    founders_intro: 'Khởi nguồn từ hai người bạn thân đam mê thể hình tại Osaka, SVFIT 株式会社 ra đời từ ý chí vượt khó nơi đất khách — mở phòng gym đầu tiên của người Việt tại Nhật Bản (2019) và kiến tạo dòng thực phẩm bổ sung V1 Nutrition chuẩn Made in Japan.',
+    milestones_title: 'Dấu ấn hành trình tại Nhật Bản',
+    milestones_sub: '2014 – 2026 · Từ du học sinh 47kg đến IFBB Pro & SVFIT 株式会社',
     reviews_kicker: 'CỘNG ĐỒNG SVFIT',
     reviews_title: 'Khách hàng nói gì về SVFIT?',
     reviews_count: '(1,240+ đánh giá xác thực)',
@@ -154,6 +161,7 @@ const I18N = {
     nav_whey: 'ホエイプロテイン',
     nav_mass: 'ウェイトゲイナー',
     nav_deals: 'セール',
+    nav_story: 'ストーリー',
     nav_blog: 'コラム',
     mobile_nav_search: '検索',
     mobile_nav_cart: 'カート',
@@ -217,6 +225,12 @@ const I18N = {
     mass_title: 'ウェイトゲイナー – V1 Mass Gainer',
     oos_toggle: '在庫切れ商品を表示 (3)',
     view_all: 'すべて見る →',
+    founders_kicker: '創業者ストーリー · SVFIT TEAM',
+    founders_title: 'IFBB Pro ルオン・ホン・ソン & フォン500',
+    founders_read_more: '特集記事を読む →',
+    founders_intro: '大阪で出会った筋トレを愛する2人の親友から始まったSVFIT株式会社。異国の地での逆境を乗り越え、2019年に在日ベトナム人初のフィットネスジムを開業し、日本製造サプリメント「V1 Nutrition」を生み出しました。',
+    milestones_title: '日本での軌跡',
+    milestones_sub: '2014 – 2026 · 体重47kgの留学生からIFBB Pro＆SVFIT株式会社へ',
     reviews_kicker: 'SVFIT コミュニティ',
     reviews_title: 'お客様のレビュー',
     reviews_count: '(1,240件以上の購入者レビュー)',
@@ -282,6 +296,7 @@ const I18N = {
     nav_whey: 'Whey Protein',
     nav_mass: 'Mass Gainer',
     nav_deals: 'Deals',
+    nav_story: 'Our Story',
     nav_blog: 'Articles',
     mobile_nav_search: 'Search',
     mobile_nav_cart: 'Cart',
@@ -345,6 +360,12 @@ const I18N = {
     mass_title: 'Mass Gainer – V1 Mass Gainer',
     oos_toggle: 'Show out-of-stock items (3)',
     view_all: 'View all →',
+    founders_kicker: 'FOUNDERS STORY · SVFIT TEAM',
+    founders_title: 'IFBB Pro Luong Hong Son & Phong 500',
+    founders_read_more: 'Read full story →',
+    founders_intro: 'Born from two best friends with a shared passion for bodybuilding in Osaka, SVFIT Inc. rose through adversity abroad — opening the first Vietnamese-owned gym in Japan (2019) and crafting Made-in-Japan V1 Nutrition supplements.',
+    milestones_title: 'Key Milestones in Japan',
+    milestones_sub: '2014 – 2026 · From a 47kg student to IFBB Pro & SVFIT Inc.',
     reviews_kicker: 'SVFIT COMMUNITY',
     reviews_title: 'What our customers say',
     reviews_count: '(1,240+ verified reviews)',
@@ -647,6 +668,110 @@ const PRODUCTS = [
   }
 ];
 
+const FOUNDERS = [
+  {
+    name: {
+      vi: 'IFBB Pro Lương Hồng Sơn',
+      ja: 'IFBB Pro ルオン・ホン・ソン',
+      en: 'IFBB Pro Luong Hong Son'
+    },
+    role: {
+      vi: 'CO-FOUNDER · IFBB PRO ATHLETE',
+      ja: '共同創業者 · IFBB PRO アスリート',
+      en: 'CO-FOUNDER · IFBB PRO ATHLETE'
+    },
+    image: 'https://svfitshop.com/wp-content/uploads/2022/03/257759146_2582161605260608_5064954768666201778_n.jpg',
+    badges: [
+      { vi: '🏆 IFBB Pro Card', ja: '🏆 IFBB プロカード', en: '🏆 IFBB Pro Card' },
+      { vi: '🥇 Olympia Amateur Japan 2021', ja: '🥇 Olympia Amateur Japan 2021', en: '🥇 Olympia Amateur Japan 2021' },
+      { vi: '🥇 Evolgear Japan Open 2020', ja: '🥇 Evolgear Japan Open 2020', en: '🥇 Evolgear Japan Open 2020' }
+    ],
+    bio: {
+      vi: 'Sang Nhật du học năm 2014 và từng sụt còn 47kg vì áp lực làm thêm 8–12 tiếng/ngày. Tự học tập gym & dinh dưỡng từ con số 0, vượt qua biến cố phá sản lô hàng đầu tiên để vô địch Olympia Amateur Japan 2021, giành thẻ IFBB Pro và mở phòng gym đầu tiên của người Việt tại Osaka.',
+      ja: '2014年に留学生として来日し、アルバイトと生活の重圧で体重47kgまで激減。独学で筋トレと栄養学を極め、創業時の試練を乗り越えて2021年Olympia Amateur Japan優勝・IFBBプロカードを獲得。大阪に在日ベトナム人初のジムを開業。',
+      en: 'Arrived in Japan as a student in 2014, dropping to just 47kg under exhausting work pressure. Self-taught in training and nutrition, he overcame early business setbacks to win Olympia Amateur Japan 2021, earn his IFBB Pro Card, and open the first Vietnamese gym in Osaka.'
+    },
+    quote: {
+      vi: '“Thất bại ở đâu phải đứng lên ở đó — xây dựng thương hiệu thực phẩm bổ sung Việt ngay trên đất Nhật là điều hạnh phúc hơn mọi tiền bạc.”',
+      ja: '「転んだ場所から立ち上がる。日本でベトナム発のスポーツ栄養ブランドを築くことは、お金以上の誇りです。」',
+      en: '“Rise where you fell — building a Vietnamese-founded supplement brand right here in Japan brings greater joy than money ever could.”'
+    }
+  },
+  {
+    name: {
+      vi: 'Nguyễn Viết Phong (Phong 500)',
+      ja: 'グエン・ヴィエット・フォン（Phong 500）',
+      en: 'Nguyen Viet Phong (Phong 500)'
+    },
+    role: {
+      vi: 'CO-FOUNDER · SVFIT 株式会社 & ATHLETE',
+      ja: '共同創業者 · SVFIT株式会社 ＆ アスリート',
+      en: 'CO-FOUNDER · SVFIT INC. & ATHLETE'
+    },
+    image: 'https://svfitshop.com/wp-content/uploads/2017/10/IMG_2471-1024x683.jpg',
+    badges: [
+      { vi: '🔥 Đồng sáng lập SVFIT', ja: '🔥 SVFIT 共同創業者', en: '🔥 SVFIT Co-Founder' },
+      { vi: '🇯🇵 Thể hình Việt tại Nhật', ja: '🇯🇵 在日ベトナム筋トレ界', en: '🇯🇵 Vietnam-Japan Fitness' },
+      { vi: '💪 V1 Nutrition', ja: '💪 V1 Nutrition', en: '💪 V1 Nutrition' }
+    ],
+    bio: {
+      vi: 'Người bạn thân và đồng sáng lập cùng Hồng Sơn từ những ngày đầu tay trắng lập nghiệp tại Osaka. Trực tiếp sát cánh xây dựng SVFIT 株式会社, kiểm định chất lượng dòng sản phẩm V1 Nutrition chuẩn Nhật và truyền cảm hứng tập luyện thực chiến tới hàng chục nghìn gymer Việt.',
+      ja: '大阪でゼロから会社を立ち上げたホン・ソンの親友であり共同創業者。SVFIT株式会社の運営と日本品質サプリ「V1 Nutrition」の品質管理を牽引しながら、日本とベトナムのフィットネスコミュニティに情熱を届け続けています。',
+      en: 'Best friend and co-founder alongside Hong Son from day one in Osaka. Driving SVFIT Inc. operations and Made-in-Japan V1 Nutrition quality standards while inspiring tens of thousands of Vietnamese lifters across Japan and Vietnam.'
+    },
+    quote: {
+      vi: '“Từ hai anh em bắt đầu bằng đam mê và kỷ luật thép, SVFIT ra đời để mỗi người Việt tại Nhật đều có nguồn dinh dưỡng an toàn và chuẩn mực nhất.”',
+      ja: '「情熱と規律から始まった2人の挑戦。在日ベトナム人の誰もが安心して使える最高品質の栄養サプリを届けるのがSVFITの使命です。」',
+      en: '“Started by two brothers with pure passion and iron discipline, SVFIT exists so every athlete can access safe, trustworthy Japanese-standard nutrition.”'
+    }
+  }
+];
+
+const MILESTONES = [
+  {
+    year: '2014 → 2021',
+    image: 'https://vcdn-giadinh.vnecdn.net/2021/12/16/the-duc-11-4665-1639621942.jpg',
+    title: {
+      vi: 'Hành trình lột xác từ 47kg',
+      ja: '体重47kgからの劇的変化',
+      en: 'The 47kg Transformation'
+    },
+    desc: {
+      vi: 'Từ chàng du học sinh gầy gò 47kg tự học gym mỗi tối sau giờ làm thêm đến vóc dáng nhà vô địch.',
+      ja: '体重47kgの細身な留学生から、独学と継続でチャンピオンの肉体へ。',
+      en: 'From a 47kg student self-studying training after night shifts to championship physique.'
+    }
+  },
+  {
+    year: '13 / 11 / 2021',
+    image: 'https://vcdn-giadinh.vnecdn.net/2021/12/16/the-duc-22-6144-1639621942.jpg',
+    title: {
+      vi: 'Đăng quang Olympia Amateur Japan',
+      ja: 'Olympia Amateur Japan 優勝',
+      en: 'Olympia Amateur Japan Champion'
+    },
+    desc: {
+      vi: 'Chinh phục đấu trường danh giá tại Nhật Bản và chính thức sở hữu tấm thẻ IFBB Pro Card.',
+      ja: '日本最高峰のステージを制し、念願のIFBBプロカードを正式獲得。',
+      en: 'Conquered Japan’s premier bodybuilding stage and officially earned the IFBB Pro Card.'
+    }
+  },
+  {
+    year: '2019 – 2026',
+    image: 'https://vcdn-giadinh.vnecdn.net/2021/12/16/the-duc-33-8301-1639621942.jpg',
+    title: {
+      vi: 'SVFIT Gym Osaka & V1 Nutrition',
+      ja: 'SVFITジム大阪 ＆ V1 Nutrition',
+      en: 'SVFIT Gym Osaka & V1 Nutrition'
+    },
+    desc: {
+      vi: 'Phòng gym đầu tiên của người Việt tại Osaka và thương hiệu thực phẩm bổ sung Made in Japan.',
+      ja: '大阪初のベトナム人経営ジムと、日本製造ブランドV1 Nutritionの誕生。',
+      en: 'The first Vietnamese-owned gym in Osaka and the Made-in-Japan V1 Nutrition brand.'
+    }
+  }
+];
+
 const REVIEWS = [
   {
     avatar: 'MT',
@@ -900,6 +1025,40 @@ function renderAllSections() {
   document.getElementById('dealsGrid').innerHTML = deals.map(renderProductCard).join('');
   document.getElementById('wheyGrid').innerHTML = whey.map(renderProductCard).join('');
   document.getElementById('massGrid').innerHTML = mass.map(renderProductCard).join('');
+
+  document.getElementById('foundersGrid').innerHTML = FOUNDERS.map(
+    (f) => `
+      <article class="founder-card">
+        <div class="founder-photo-wrap">
+          <img src="${f.image}" alt="${loc(f.name)}" loading="lazy" />
+          <span class="founder-role-pill">${loc(f.role)}</span>
+        </div>
+        <div class="founder-body">
+          <h3 class="founder-name">${loc(f.name)}</h3>
+          <div class="founder-badges">
+            ${f.badges.map((b) => `<span class="founder-badge">${loc(b)}</span>`).join('')}
+          </div>
+          <p class="founder-bio">${loc(f.bio)}</p>
+          <blockquote class="founder-quote">${loc(f.quote)}</blockquote>
+        </div>
+      </article>
+    `
+  ).join('');
+
+  document.getElementById('milestonesGrid').innerHTML = MILESTONES.map(
+    (m) => `
+      <article class="milestone-card">
+        <div class="milestone-img">
+          <img src="${m.image}" alt="${loc(m.title)}" loading="lazy" />
+        </div>
+        <div class="milestone-body">
+          <span class="milestone-year">${m.year}</span>
+          <h4>${loc(m.title)}</h4>
+          <p>${loc(m.desc)}</p>
+        </div>
+      </article>
+    `
+  ).join('');
 
   document.getElementById('reviewsGrid').innerHTML = REVIEWS.map(
     (r) => `

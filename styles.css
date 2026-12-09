@@ -1293,6 +1293,200 @@ button, input {
 }
 
 /* ==========================================================================
+   Founders & Brand Story Section (IFBB Pro Lương Hồng Sơn & Phong 500)
+   ========================================================================== */
+.founders-section {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.founders-intro {
+  margin: -14px 0 28px;
+  max-width: 760px;
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.founder-card {
+  background: var(--bg-dark);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.founder-photo-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #161a23;
+  overflow: hidden;
+}
+
+.founder-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.5s ease;
+}
+
+.founder-card:hover .founder-photo-wrap img {
+  transform: scale(1.03);
+}
+
+.founder-role-pill {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 13, 18, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+.founder-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.founder-name {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+
+.founder-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.founder-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(217, 28, 36, 0.16);
+  color: #fca5a5;
+  border: 1px solid rgba(217, 28, 36, 0.35);
+}
+
+.founder-bio {
+  margin: 0 0 16px;
+  font-size: 13.8px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.founder-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 13px;
+  font-style: italic;
+  color: #f3f4f6;
+  line-height: 1.5;
+}
+
+.milestones-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.milestones-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.milestones-head span {
+  font-size: 13px;
+}
+
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.milestone-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.milestone-img {
+  aspect-ratio: 16 / 10;
+  background: #eef0f4;
+  overflow: hidden;
+}
+
+.milestone-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.milestone-body {
+  padding: 14px 16px;
+}
+
+.milestone-year {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.milestone-body h4 {
+  margin: 0 0 4px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.milestone-body p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
    Reviews / Social Proof
    ========================================================================== */
 .rating-pill {
@@ -2036,6 +2230,8 @@ button, input {
     grid-template-columns: repeat(2, 1fr);
   }
   .pillars-grid,
+  .founders-grid,
+  .milestones-grid,
   .reviews-grid {
     grid-template-columns: 1fr;
   }
@@ -2363,8 +2559,10 @@ button, input {
     height: 13px;
   }
 
-  /* Native Touch Snap-Scroll Carousels for Pillars, Reviews & Blog (No giant scroll fatigue!) */
+  /* Native Touch Snap-Scroll Carousels for Pillars, Founders, Milestones, Reviews & Blog */
   .pillars-grid,
+  .founders-grid,
+  .milestones-grid,
   .reviews-grid,
   .blog-grid {
     display: flex;
@@ -2376,15 +2574,32 @@ button, input {
     -ms-overflow-style: none;
   }
   .pillars-grid::-webkit-scrollbar,
+  .founders-grid::-webkit-scrollbar,
+  .milestones-grid::-webkit-scrollbar,
   .reviews-grid::-webkit-scrollbar,
   .blog-grid::-webkit-scrollbar {
     display: none;
   }
   .pillar-card,
+  .milestone-card,
   .review-card,
   .blog-card {
     flex: 0 0 82%;
     scroll-snap-align: start;
+  }
+  .founder-card {
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+  }
+  .founder-body {
+    padding: 16px;
+  }
+  .founder-name {
+    font-size: 18px;
+  }
+  .founders-intro {
+    font-size: 13.5px;
+    margin: -6px 0 18px;
   }
   .rating-pill {
     font-size: 12px;
