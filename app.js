@@ -27,6 +27,8 @@ const I18N = {
     nav_mass: 'Sữa Tăng Cân',
     nav_deals: 'Khuyến mãi',
     nav_blog: 'Kiến thức',
+    mobile_nav_search: 'Tìm kiếm',
+    mobile_nav_cart: 'Giỏ hàng',
     search_placeholder: 'Tìm Whey, Mass, Combo...',
     lang_label: 'Ngôn ngữ',
     store_region_label: 'Khu vực giao hàng',
@@ -153,6 +155,8 @@ const I18N = {
     nav_mass: 'ウェイトゲイナー',
     nav_deals: 'セール',
     nav_blog: 'コラム',
+    mobile_nav_search: '検索',
+    mobile_nav_cart: 'カート',
     search_placeholder: 'ホエイ、マス、セットを検索...',
     lang_label: '言語',
     store_region_label: '配送エリア',
@@ -279,6 +283,8 @@ const I18N = {
     nav_mass: 'Mass Gainer',
     nav_deals: 'Deals',
     nav_blog: 'Articles',
+    mobile_nav_search: 'Search',
+    mobile_nav_cart: 'Cart',
     search_placeholder: 'Search Whey, Mass, Combos...',
     lang_label: 'Language',
     store_region_label: 'Delivery Region',
@@ -954,6 +960,8 @@ function renderStoreUI() {
 function renderCart() {
   const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
   document.getElementById('cartCount').textContent = totalQty;
+  const bottomCartCount = document.getElementById('bottomCartCount');
+  if (bottomCartCount) bottomCartCount.textContent = totalQty;
   document.getElementById('cartDrawerCount').textContent = `(${totalQty})`;
   document.getElementById('wishlistCount').textContent = state.wishlist.size;
 
@@ -1170,8 +1178,13 @@ function bindEvents() {
     renderAllSections();
   });
 
-  // Cart Drawer
+  // Cart Drawer & Mobile Bottom Nav triggers
   document.getElementById('cartTriggerBtn').addEventListener('click', openCart);
+  document.getElementById('bottomCartBtn').addEventListener('click', openCart);
+  document.getElementById('bottomSearchBtn').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => document.getElementById('mobileSearchInput').focus(), 250);
+  });
   document.getElementById('closeCartBtn').addEventListener('click', closeCart);
   document.getElementById('cartBackdrop').addEventListener('click', closeCart);
 
@@ -1207,14 +1220,16 @@ function bindEvents() {
     });
   });
 
-  // Live Search (Matches across VI / JA / EN product titles)
+  // Live Search (Matches across VI / JA / EN product titles on both Desktop & Mobile)
   const searchInput = document.getElementById('searchInput');
   const searchDropdown = document.getElementById('searchDropdown');
+  const mobileSearchInput = document.getElementById('mobileSearchInput');
+  const mobileSearchDropdown = document.getElementById('mobileSearchDropdown');
 
-  function handleSearch(query) {
+  function handleSearch(query, dropdownEl) {
     const q = query.trim().toLowerCase();
     if (!q) {
-      searchDropdown.hidden = true;
+      dropdownEl.hidden = true;
       return;
     }
     const matches = PRODUCTS.filter((p) => {
@@ -1223,9 +1238,9 @@ function bindEvents() {
     }).slice(0, 5);
 
     if (matches.length === 0) {
-      searchDropdown.innerHTML = `<div class="search-empty">${t('search_empty')} "${query}"</div>`;
+      dropdownEl.innerHTML = `<div class="search-empty">${t('search_empty')} "${query}"</div>`;
     } else {
-      searchDropdown.innerHTML = matches
+      dropdownEl.innerHTML = matches
         .map(
           (p) => `
           <a href="${p.url}" target="_blank" rel="noopener" class="search-result-item">
@@ -1239,17 +1254,20 @@ function bindEvents() {
         )
         .join('');
     }
-    searchDropdown.hidden = false;
+    dropdownEl.hidden = false;
   }
 
-  searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+  searchInput.addEventListener('input', (e) => handleSearch(e.target.value, searchDropdown));
+  mobileSearchInput.addEventListener('input', (e) => handleSearch(e.target.value, mobileSearchDropdown));
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#searchBox')) searchDropdown.hidden = true;
+    if (!e.target.closest('#mobileSearchBox')) mobileSearchDropdown.hidden = true;
   });
 
-  document.getElementById('mobileSearchInput').addEventListener('keydown', (e) => {
+  mobileSearchInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+      mobileSearchDropdown.hidden = true;
       document.getElementById('deals-section').scrollIntoView({ behavior: 'smooth' });
     }
   });
