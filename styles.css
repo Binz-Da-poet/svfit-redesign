@@ -294,6 +294,88 @@ button, input {
   color: var(--text-muted);
 }
 
+/* Language Switcher */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.lang-btn:hover {
+  border-color: #9ca3af;
+  background: var(--bg-alt);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 170px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  z-index: 130;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition);
+}
+
+.lang-option:hover {
+  background: var(--bg-alt);
+}
+
+.lang-option.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.lang-short {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.65;
+}
+
+.mobile-lang-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
 /* Store Pill (With crisp border around flag so JP flag never looks like a floating red dot) */
 .store-pill {
   display: inline-flex;
@@ -1899,17 +1981,17 @@ button, input {
 /* ==========================================================================
    Responsive Breakpoints (Clean across 1200px, 1024px, 768px & 390px)
    ========================================================================== */
-@media (max-width: 1240px) {
+@media (max-width: 1280px) {
   .search-box {
-    width: 165px;
+    width: 155px;
   }
   .nav-link {
-    padding: 8px 8px;
+    padding: 8px 7px;
     font-size: 13px;
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1140px) {
   .main-nav,
   .header-actions .search-box {
     display: none;

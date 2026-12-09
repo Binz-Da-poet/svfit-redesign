@@ -5,6 +5,321 @@
 
 const JPY_TO_VND = 170; // Reference rate for Vietnam store preview
 
+const I18N = {
+  vi: {
+    page_title: 'SVFIT GYM — Thực Phẩm Bổ Sung Chuẩn Nhật Bản | Trang Chủ Cải Tiến',
+    flag: '🇻🇳',
+    code: 'VI',
+    ann_authentic: '100% Chính Hãng Made in Japan',
+    ann_hotline: 'Tư vấn miễn phí:',
+    ann_coupon: 'Nhập mã <strong>SVFIT</strong> giảm ngay 10% toàn bộ đơn hàng',
+    nav_home: 'Trang chủ',
+    nav_goals: 'Mục tiêu',
+    nav_whey: 'Whey Protein',
+    nav_mass: 'Sữa Tăng Cân',
+    nav_deals: 'Khuyến mãi',
+    nav_blog: 'Kiến thức',
+    search_placeholder: 'Tìm Whey, Mass, Combo...',
+    lang_label: 'Ngôn ngữ',
+    store_region_label: 'Khu vực giao hàng',
+    store_jp: 'Nhật Bản (¥)',
+    store_vn: 'Việt Nam (₫)',
+    hero_eyebrow: 'SPECIAL OFFER · SẢN XUẤT TẠI NHẬT BẢN',
+    hero_title: 'GIẢM <span class="text-accent">10%</span><br />TẤT CẢ SẢN PHẨM<br /><span class="hero-title-sub">V1 NUTRITION</span>',
+    hero_desc: 'Dòng Whey Protein Grass-Fed & Mass Gainer đạt chứng nhận vệ sinh ATTP Nhật Bản — ít lactose, dễ hấp thu, vị ngon chuẩn gu người Việt.',
+    hero_coupon_label: 'NHẬP MÃ GIẢM 10%',
+    hero_copy: 'SAO CHÉP',
+    hero_copied: 'ĐÃ SAO CHÉP!',
+    hero_cta_primary: 'MUA NGAY',
+    hero_cta_secondary: 'CHỌN THEO MỤC TIÊU',
+    hero_proof: '<strong>4.9/5</strong> từ 1,240+ gymer tại Nhật Bản & Việt Nam',
+    trust_1_t: '100% Chính Hãng Nhật',
+    trust_1_d: 'Sản xuất & kiểm định nghiêm ngặt tại Nhật Bản',
+    trust_2_t: 'Giao Nhanh 24–48h',
+    trust_2_jp: 'Ship toàn Nhật Bản, hỗ trợ COD nhận hàng trả tiền',
+    trust_2_vn: 'Giao nhanh toàn quốc Việt Nam · Thanh toán COD / Chuyển khoản',
+    trust_3_t: 'Tư Vấn Dinh Dưỡng 1:1',
+    trust_3_d: 'Đội ngũ HLV SVFIT lên lịch ăn & tập miễn phí',
+    trust_4_t: 'Hậu Mãi Minh Bạch',
+    trust_4_d: 'Đổi trả trong 7 ngày nếu lỗi nhà sản xuất',
+    goals_kicker: 'CHỌN NHANH THEO NHU CẦU',
+    goals_title: 'Mục tiêu tập luyện của bạn là gì?',
+    view_all_cat: 'Xem tất cả danh mục →',
+    goal_1_tag: 'TĂNG CƠ NẠC',
+    goal_1_d: 'Grass-Fed & Pure Whey giảm 99% lactose',
+    goal_2_tag: 'TĂNG CÂN NHANH',
+    goal_2_t: 'Sữa Tăng Cân',
+    goal_2_d: 'V1 Mass Gainer 3kg giàu calo sạch cho người gầy',
+    goal_3_tag: 'TIẾT KIỆM TỚI 15%',
+    goal_3_t: 'Combo Tiết Kiệm',
+    goal_3_d: 'Trọn bộ tăng cân, tăng cơ & phục hồi chuẩn HLV',
+    goal_4_tag: 'PHỤC HỒI & PHỤ KIỆN',
+    goal_4_d: 'Omega-3, D3K2, ZMA & bình lắc tập gym tiện lợi',
+    explore: 'Khám phá',
+    deals_kicker: 'ƯU ĐÃI NỔI BẬT',
+    deals_title: 'Sản phẩm đang khuyến mãi & Bán chạy',
+    view_all_products: 'Xem tất cả sản phẩm →',
+    whey_kicker: 'TĂNG CƠ · PHỤC HỒI',
+    whey_title: 'Whey Protein chuẩn Nhật Bản',
+    view_all_whey: 'Xem tất cả Whey Protein →',
+    pillars_kicker: 'VÌ SAO CHỌN V1 NUTRITION?',
+    pillars_title: 'Tiêu chuẩn chất lượng khác biệt từ Nhật Bản',
+    pillar_1_t: '100% Whey Grass-Fed tinh khiết',
+    pillar_1_d: 'Nguồn sữa từ bò ăn cỏ tự nhiên tại New Zealand, không hormone tăng trưởng, đóng gói theo quy chuẩn nhà máy Nhật Bản.',
+    pillar_1_link: 'Xem V1 Grass-Fed 3kg →',
+    pillar_2_t: 'Hấp thu nhanh, tối ưu sau tập',
+    pillar_2_d: 'Giảm tới 99% lactose giúp êm bụng, không nổi mụn, bổ sung chuỗi axit amin thiết yếu cho phục hồi và phát triển cơ bắp.',
+    pillar_2_link: 'Xem V1 Pure Whey 1kg →',
+    pillar_3_t: 'Uống ngon – Dễ duy trì mỗi ngày',
+    pillar_3_d: 'Hương vị Dưa lưới Nhật, Sữa chua thanh mát và Trà sữa đường đen thơm béo, tan mịn chỉ sau vài giây lắc.',
+    pillar_3_link: 'Xem Combo Tiết Kiệm →',
+    mass_kicker: 'TĂNG CÂN AN TOÀN · CHO NGƯỜI GẦY',
+    mass_title: 'Sữa Tăng Cân – V1 Mass Gainer',
+    oos_toggle: 'Hiện SP tạm hết hàng (3)',
+    view_all: 'Xem tất cả →',
+    reviews_kicker: 'CỘNG ĐỒNG SVFIT',
+    reviews_title: 'Khách hàng nói gì về SVFIT?',
+    reviews_count: '(1,240+ đánh giá xác thực)',
+    blog_kicker: 'KIẾN THỨC TẬP LUYỆN & DINH DƯỠNG',
+    blog_title: 'Chia sẻ từ SVFIT Shop',
+    view_all_blog: 'Xem tất cả bài viết →',
+    news_kicker: 'ƯU ĐÃI ĐỘC QUYỀN',
+    news_title: 'Đăng ký nhận mã giảm 10% & lịch Flash Sale',
+    news_desc: 'Nhận hướng dẫn dinh dưỡng chuẩn Nhật và thông báo ưu đãi mới nhất từ đội ngũ SVFIT GYM.',
+    news_placeholder: 'Nhập email của bạn...',
+    news_btn: 'Đăng ký ngay',
+    footer_desc: 'Hệ thống cung cấp thực phẩm bổ sung thể hình V1 Nutrition chính hãng sản xuất tại Nhật Bản. Đồng hành cùng cộng đồng gymer Việt tại Nhật Bản & Việt Nam.',
+    footer_col_info: 'Thông tin',
+    footer_about: 'Giới thiệu SVFIT',
+    footer_guide: 'Hướng dẫn mua hàng',
+    footer_terms: 'Điều khoản sử dụng',
+    footer_contact_link: 'Liên hệ hỗ trợ',
+    footer_col_shop: 'Mua sắm',
+    footer_all_products: 'Tất cả sản phẩm',
+    footer_account: 'Tài khoản của tôi',
+    cart_title: 'Giỏ hàng của bạn',
+    cart_coupon_placeholder: 'Nhập mã giảm giá (VD: SVFIT)',
+    cart_apply: 'Áp dụng',
+    cart_subtotal: 'Tạm tính',
+    cart_discount: 'Mã giảm giá (SVFIT -10%)',
+    cart_total: 'Tổng cộng',
+    cart_checkout: 'TIẾN HÀNH THANH TOÁN',
+    cart_empty: 'Giỏ hàng của bạn đang trống.<br/>Thêm sản phẩm V1 Nutrition để nhận ưu đãi 10% với mã <strong>SVFIT</strong>!',
+    add_to_cart: 'Thêm vào giỏ',
+    out_of_stock: 'Tạm hết hàng',
+    flavor_prefix: 'Hương vị:',
+    toast_lang: 'Đã chuyển sang Tiếng Việt'
+  },
+  ja: {
+    page_title: 'SVFIT GYM — 日本品質フィットネスプロテイン | 公式ショップ',
+    flag: '🇯🇵',
+    code: 'JP',
+    ann_authentic: '100% 正規品・安心の日本製造',
+    ann_hotline: '無料栄養相談:',
+    ann_coupon: 'クーポンコード <strong>SVFIT</strong> 入力で全品10%OFF',
+    nav_home: 'ホーム',
+    nav_goals: '目的別',
+    nav_whey: 'ホエイプロテイン',
+    nav_mass: 'ウェイトゲイナー',
+    nav_deals: 'セール',
+    nav_blog: 'コラム',
+    search_placeholder: 'ホエイ、マス、セットを検索...',
+    lang_label: '言語',
+    store_region_label: '配送エリア',
+    store_jp: '日本 (¥)',
+    store_vn: 'ベトナム (₫)',
+    hero_eyebrow: 'SPECIAL OFFER · MADE IN JAPAN',
+    hero_title: '全品 <span class="text-accent">10% OFF</span><br />日本品質プロテイン<br /><span class="hero-title-sub">V1 NUTRITION</span>',
+    hero_desc: '日本食品衛生検査認証取得のグラスフェッドホエイ＆マスゲイナー。乳糖99%カットでお腹に優しく、毎日続けやすい美味しさ。',
+    hero_coupon_label: '10%OFF クーポンコード',
+    hero_copy: 'コピー',
+    hero_copied: 'コピー完了!',
+    hero_cta_primary: '今すぐ購入',
+    hero_cta_secondary: '目的から選ぶ',
+    hero_proof: '日本・ベトナムのトレーニー1,240名以上から <strong>4.9/5</strong> の高評価',
+    trust_1_t: '100% 国内製造・正規品',
+    trust_1_d: '日本の厳格な品質基準で製造・検査済み',
+    trust_2_t: '最短24〜48時間お届け',
+    trust_2_jp: '日本全国配送・代金引換（COD）対応',
+    trust_2_vn: 'ベトナム全国スピード配送・COD対応',
+    trust_3_t: '専属トレーナー無料相談',
+    trust_3_d: 'SVFITコーチが食事・トレーニングを個別サポート',
+    trust_4_t: '7日間安心返品保証',
+    trust_4_d: '万が一の不良品も迅速に交換・返金対応',
+    goals_kicker: '目的別カテゴリー',
+    goals_title: 'あなたのトレーニング目標は？',
+    view_all_cat: 'すべてのカテゴリー →',
+    goal_1_tag: '筋力・筋肥大',
+    goal_1_d: '乳糖99%カットのグラスフェッド＆ピュアホエイ',
+    goal_2_tag: 'バルクアップ・増量',
+    goal_2_t: 'マスゲイナー',
+    goal_2_d: '細身の方のための高カロリー増量プロテイン3kg',
+    goal_3_tag: '最大15%お得',
+    goal_3_t: 'お得セット',
+    goal_3_d: 'ホエイ＋EAA+などトレーナー厳選の定番セット',
+    goal_4_tag: 'リカバリー＆ギア',
+    goal_4_d: 'オメガ3、D3K2、ZMA、シェイカーなど',
+    explore: '詳しく見る',
+    deals_kicker: 'おすすめセール',
+    deals_title: 'セール＆人気ベストセラー',
+    view_all_products: 'すべての商品を見る →',
+    whey_kicker: '筋肥大・リカバリー',
+    whey_title: '日本製造ホエイプロテイン',
+    view_all_whey: 'ホエイプロテイン一覧 →',
+    pillars_kicker: 'V1 NUTRITION が選ばれる理由',
+    pillars_title: '日本品質ならではのこだわり',
+    pillar_1_t: '100% グラスフェッドホエイ使用',
+    pillar_1_d: 'ニュージーランド産牧草牛の乳清を使用。成長ホルモン不使用で日本国内工場にて厳格にパッキング。',
+    pillar_1_link: 'V1 Grass-Fed 3kgを見る →',
+    pillar_2_t: '素早い吸収・お腹に優しい設計',
+    pillar_2_d: '乳糖を99%カットしお腹がゴロゴロしにくい設計。トレーニング後の回復を効率よくサポートします。',
+    pillar_2_link: 'V1 Pure Whey 1kgを見る →',
+    pillar_3_t: '毎日続けたくなる美味しさ',
+    pillar_3_d: 'メロン、ヨーグルト、黒糖ミルクティーなど日本人の好みに合わせたフレーバーでダマになりにくい溶けやすさ。',
+    pillar_3_link: 'お得セットを見る →',
+    mass_kicker: '健康的な増量・バルクアップ',
+    mass_title: 'ウェイトゲイナー – V1 Mass Gainer',
+    oos_toggle: '在庫切れ商品を表示 (3)',
+    view_all: 'すべて見る →',
+    reviews_kicker: 'SVFIT コミュニティ',
+    reviews_title: 'お客様のレビュー',
+    reviews_count: '(1,240件以上の購入者レビュー)',
+    blog_kicker: 'トレーニング＆栄養コラム',
+    blog_title: 'SVFIT Shop 最新記事',
+    view_all_blog: 'すべての記事を読む →',
+    news_kicker: '会員限定オファー',
+    news_title: '10%OFFクーポン＆フラッシュセール情報を受け取る',
+    news_desc: '最新の栄養ガイドやお得なキャンペーン情報をメールでお届けします。',
+    news_placeholder: 'メールアドレスを入力...',
+    news_btn: '登録する',
+    footer_desc: '日本製造のフィットネスサプリメント「V1 Nutrition」正規販売店。日本とベトナムのフィットネスコミュニティをサポートします。',
+    footer_col_info: 'インフォメーション',
+    footer_about: 'SVFITについて',
+    footer_guide: 'ご利用ガイド',
+    footer_terms: '利用規約',
+    footer_contact_link: 'お問い合わせ',
+    footer_col_shop: 'ショッピング',
+    footer_all_products: 'すべての商品',
+    footer_account: 'マイアカウント',
+    cart_title: 'ショッピングカート',
+    cart_coupon_placeholder: 'クーポンコード (例: SVFIT)',
+    cart_apply: '適用',
+    cart_subtotal: '小計',
+    cart_discount: 'クーポン割引 (SVFIT -10%)',
+    cart_total: '合計金額',
+    cart_checkout: 'レジに進む',
+    cart_empty: 'カートは空です。<br/>V1 Nutritionの商品を追加してクーポン <strong>SVFIT</strong> で10%OFF！',
+    add_to_cart: 'カートに追加',
+    out_of_stock: '在庫切れ',
+    flavor_prefix: 'フレーバー:',
+    toast_lang: '日本語に切り替えました'
+  },
+  en: {
+    page_title: 'SVFIT GYM — Japanese Quality Fitness Supplements | Official Store',
+    flag: '🇬🇧',
+    code: 'EN',
+    ann_authentic: '100% Authentic Made in Japan',
+    ann_hotline: 'Free Nutrition Advice:',
+    ann_coupon: 'Use code <strong>SVFIT</strong> for 10% OFF your entire order',
+    nav_home: 'Home',
+    nav_goals: 'Shop by Goal',
+    nav_whey: 'Whey Protein',
+    nav_mass: 'Mass Gainer',
+    nav_deals: 'Deals',
+    nav_blog: 'Articles',
+    search_placeholder: 'Search Whey, Mass, Combos...',
+    lang_label: 'Language',
+    store_region_label: 'Delivery Region',
+    store_jp: 'Japan (¥)',
+    store_vn: 'Vietnam (₫)',
+    hero_eyebrow: 'SPECIAL OFFER · MADE IN JAPAN',
+    hero_title: 'GET <span class="text-accent">10% OFF</span><br />ALL SUPPLEMENTS<br /><span class="hero-title-sub">V1 NUTRITION</span>',
+    hero_desc: 'Japan food-safety certified Grass-Fed Whey Protein & Mass Gainer — 99% reduced lactose, fast absorption, and smooth authentic flavors.',
+    hero_coupon_label: 'ENTER CODE FOR 10% OFF',
+    hero_copy: 'COPY',
+    hero_copied: 'COPIED!',
+    hero_cta_primary: 'SHOP NOW',
+    hero_cta_secondary: 'SHOP BY GOAL',
+    hero_proof: 'Rated <strong>4.9/5</strong> by 1,240+ athletes in Japan & Vietnam',
+    trust_1_t: '100% Made in Japan',
+    trust_1_d: 'Manufactured & tested under strict Japanese standards',
+    trust_2_t: 'Fast 24–48h Delivery',
+    trust_2_jp: 'Nationwide Japan shipping with Cash on Delivery',
+    trust_2_vn: 'Fast nationwide Vietnam shipping · COD & Bank Transfer',
+    trust_3_t: '1-on-1 Coaching Support',
+    trust_3_d: 'Free meal & training guidance from SVFIT coaches',
+    trust_4_t: '7-Day Easy Returns',
+    trust_4_d: 'Hassle-free replacement for any quality issue',
+    goals_kicker: 'SHOP BY GOAL',
+    goals_title: 'What is your fitness goal?',
+    view_all_cat: 'View all categories →',
+    goal_1_tag: 'LEAN MUSCLE',
+    goal_1_d: 'Grass-Fed & Pure Whey with 99% less lactose',
+    goal_2_tag: 'WEIGHT GAIN',
+    goal_2_t: 'Mass Gainer',
+    goal_2_d: 'V1 Mass Gainer 3kg clean calories for hardgainers',
+    goal_3_tag: 'SAVE UP TO 15%',
+    goal_3_t: 'Value Bundles',
+    goal_3_d: 'Coach-curated bundles for bulking & recovery',
+    goal_4_tag: 'RECOVERY & GEAR',
+    goal_4_d: 'Omega-3, D3K2, ZMA & leak-proof gym shakers',
+    explore: 'Explore',
+    deals_kicker: 'FEATURED OFFERS',
+    deals_title: 'Best Sellers & Hot Deals',
+    view_all_products: 'View all products →',
+    whey_kicker: 'MUSCLE & RECOVERY',
+    whey_title: 'Japanese Standard Whey Protein',
+    view_all_whey: 'View all Whey Protein →',
+    pillars_kicker: 'WHY V1 NUTRITION?',
+    pillars_title: 'Japanese quality you can taste & trust',
+    pillar_1_t: '100% Pure Grass-Fed Whey',
+    pillar_1_d: 'Sourced from pasture-raised New Zealand cows, hormone-free, packaged in certified Japanese facilities.',
+    pillar_1_link: 'Shop V1 Grass-Fed 3kg →',
+    pillar_2_t: 'Fast Absorption, Gentle Digestion',
+    pillar_2_d: 'Up to 99% lactose reduced to prevent bloating, packed with essential amino acids for rapid recovery.',
+    pillar_2_link: 'Shop V1 Pure Whey 1kg →',
+    pillar_3_t: 'Delicious Everyday Flavors',
+    pillar_3_d: 'Japanese Melon, Refreshing Yogurt, and Brown Sugar Milk Tea — mixes smoothly in seconds.',
+    pillar_3_link: 'Shop Value Bundles →',
+    mass_kicker: 'CLEAN BULKING · HARDGAINERS',
+    mass_title: 'Mass Gainer – V1 Mass Gainer',
+    oos_toggle: 'Show out-of-stock items (3)',
+    view_all: 'View all →',
+    reviews_kicker: 'SVFIT COMMUNITY',
+    reviews_title: 'What our customers say',
+    reviews_count: '(1,240+ verified reviews)',
+    blog_kicker: 'TRAINING & NUTRITION',
+    blog_title: 'Latest from SVFIT Blog',
+    view_all_blog: 'View all articles →',
+    news_kicker: 'EXCLUSIVE PERKS',
+    news_title: 'Get 10% OFF & Early Flash Sale Access',
+    news_desc: 'Receive Japanese nutrition guides and exclusive monthly deals from the SVFIT GYM team.',
+    news_placeholder: 'Enter your email address...',
+    news_btn: 'Subscribe',
+    footer_desc: 'Official distributor of Made-in-Japan V1 Nutrition supplements. Empowering fitness enthusiasts across Japan & Vietnam.',
+    footer_col_info: 'Information',
+    footer_about: 'About SVFIT',
+    footer_guide: 'Shopping Guide',
+    footer_terms: 'Terms of Service',
+    footer_contact_link: 'Contact Support',
+    footer_col_shop: 'Shop',
+    footer_all_products: 'All Products',
+    footer_account: 'My Account',
+    cart_title: 'Your Cart',
+    cart_coupon_placeholder: 'Promo code (e.g. SVFIT)',
+    cart_apply: 'Apply',
+    cart_subtotal: 'Subtotal',
+    cart_discount: 'Promo Code (SVFIT -10%)',
+    cart_total: 'Total',
+    cart_checkout: 'PROCEED TO CHECKOUT',
+    cart_empty: 'Your cart is empty.<br/>Add V1 Nutrition products and use code <strong>SVFIT</strong> for 10% OFF!',
+    add_to_cart: 'Add to Cart',
+    out_of_stock: 'Out of Stock',
+    flavor_prefix: 'Flavor:',
+    toast_lang: 'Switched language to English'
+  }
+};
+
 const PRODUCTS = [
   // --- DEALS & BEST SELLERS ---
   {
@@ -242,6 +557,7 @@ const BLOG_POSTS = [
 // Application State
 // ============================================================================
 const state = {
+  lang: localStorage.getItem('svfit_lang') || 'vi',
   store: localStorage.getItem('svfit_store') || 'jp',
   wishlist: new Set(JSON.parse(localStorage.getItem('svfit_wishlist') || '[]')),
   cart: JSON.parse(localStorage.getItem('svfit_cart') || '[]'),
@@ -249,6 +565,10 @@ const state = {
   couponApplied: false,
   showOosMass: false
 };
+
+function t(key) {
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.vi[key] || key;
+}
 
 // ============================================================================
 // Helpers
@@ -272,9 +592,39 @@ function showToast(message) {
 }
 
 function saveState() {
+  localStorage.setItem('svfit_lang', state.lang);
   localStorage.setItem('svfit_store', state.store);
   localStorage.setItem('svfit_wishlist', JSON.stringify([...state.wishlist]));
   localStorage.setItem('svfit_cart', JSON.stringify(state.cart));
+}
+
+function applyLanguage() {
+  const dict = I18N[state.lang] || I18N.vi;
+  document.documentElement.lang = state.lang;
+  document.title = dict.page_title;
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (dict[key] !== undefined) el.placeholder = dict[key];
+  });
+
+  document.getElementById('activeLangFlag').textContent = dict.flag;
+  document.getElementById('activeLangCode').textContent = dict.code;
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.lang === state.lang);
+  });
+
+  renderStoreUI();
+  renderAllSections();
+  renderCart();
 }
 
 // ============================================================================
@@ -330,8 +680,8 @@ function renderProductCard(p) {
         <button class="add-cart-btn" type="button" data-add-id="${p.id}" ${p.inStock ? '' : 'disabled'}>
           ${
             p.inStock
-              ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Thêm vào giỏ`
-              : 'Tạm hết hàng'
+              ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> ${t('add_to_cart')}`
+              : t('out_of_stock')
           }
         </button>
       </div>
@@ -371,10 +721,10 @@ function renderAllSections() {
 function renderStoreUI() {
   const isJP = state.store === 'jp';
   document.getElementById('activeFlag').textContent = isJP ? '🇯🇵' : '🇻🇳';
-  document.getElementById('activeStoreLabel').textContent = isJP ? 'Nhật Bản (¥)' : 'Việt Nam (₫)';
+  document.getElementById('activeStoreLabel').textContent = isJP ? t('store_jp') : t('store_vn');
   document.getElementById('trustShippingNote').textContent = isJP
-    ? 'Ship toàn Nhật Bản, hỗ trợ COD nhận hàng trả tiền'
-    : 'Giao nhanh toàn quốc Việt Nam · Thanh toán COD / Chuyển khoản';
+    ? t('trust_2_jp')
+    : t('trust_2_vn');
 
   document.querySelectorAll('[data-store], [data-choose-store]').forEach((btn) => {
     const val = btn.dataset.store || btn.dataset.chooseStore;
@@ -395,7 +745,7 @@ function renderCart() {
     container.innerHTML = `
       <div class="cart-empty">
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <p>Giỏ hàng của bạn đang trống.<br/>Thêm sản phẩm V1 Nutrition để nhận ưu đãi 10% với mã <strong>SVFIT</strong>!</p>
+        <p>${t('cart_empty')}</p>
       </div>
     `;
     footer.hidden = true;
@@ -412,7 +762,7 @@ function renderCart() {
           <img src="${product.image}" alt="${product.title}" />
           <div class="cart-item-info">
             <div class="cart-item-title">${product.title}</div>
-            ${item.flavor ? `<div class="cart-item-flavor">Hương vị: ${item.flavor}</div>` : ''}
+            ${item.flavor ? `<div class="cart-item-flavor">${t('flavor_prefix')} ${item.flavor}</div>` : ''}
             <div class="cart-item-bottom">
               <div class="qty-control">
                 <button type="button" data-qty-delta="-1" data-cart-idx="${idx}" aria-label="Giảm số lượng">−</button>
@@ -541,6 +891,33 @@ function bindEvents() {
     }
   });
 
+  // Language Switcher (Desktop Dropdown + Mobile Drawer)
+  const langBtn = document.getElementById('langBtn');
+  const langMenu = document.getElementById('langMenu');
+  langBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = langMenu.hidden;
+    langMenu.hidden = !open;
+    langBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.lang = btn.dataset.lang;
+      saveState();
+      applyLanguage();
+      langMenu.hidden = true;
+      langBtn.setAttribute('aria-expanded', 'false');
+      closeMobileNav();
+      showToast(t('toast_lang'));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#langSwitcher')) {
+      langMenu.hidden = true;
+      langBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
   // Coupon Copy Button (Hero)
   const copyBtn = document.getElementById('copyCouponBtn');
   copyBtn.addEventListener('click', async () => {
@@ -551,11 +928,11 @@ function bindEvents() {
       // Fallback for non-HTTPS local preview
     }
     copyBtn.classList.add('copied');
-    copyBtn.querySelector('span').textContent = 'ĐÃ SAO CHÉP!';
-    showToast(`Đã sao chép mã giảm 10%: ${code}`);
+    copyBtn.querySelector('span').textContent = t('hero_copied');
+    showToast(`${t('hero_copied')} (${code})`);
     setTimeout(() => {
       copyBtn.classList.remove('copied');
-      copyBtn.querySelector('span').textContent = 'SAO CHÉP';
+      copyBtn.querySelector('span').textContent = t('hero_copy');
     }, 2200);
   });
 
@@ -683,7 +1060,5 @@ function bindEvents() {
 // ============================================================================
 // Init
 // ============================================================================
-renderStoreUI();
-renderAllSections();
-renderCart();
+applyLanguage();
 bindEvents();
