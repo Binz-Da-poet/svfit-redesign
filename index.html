@@ -145,8 +145,8 @@
       </div>
       <p class="muted-label" style="margin-top: 12px;" data-i18n="store_region_label">Khu vực giao hàng</p>
       <div class="store-toggle-group">
-        <button class="store-opt active" data-store="jp" type="button">🇯🇵 Nhật Bản (¥)</button>
-        <button class="store-opt" data-store="vn" type="button">🇻🇳 Việt Nam (₫)</button>
+        <button class="store-opt active" data-store="jp" id="mobileStoreJp" type="button">🇯🇵 Nhật Bản (¥)</button>
+        <button class="store-opt" data-store="vn" id="mobileStoreVn" type="button">🇻🇳 Việt Nam (₫)</button>
       </div>
     </div>
   </aside>
@@ -209,11 +209,11 @@
             />
             <div class="floating-spec spec-top">
               <span class="spec-num">99%</span>
-              <span class="spec-text">Giảm Lactose<br />Êm bụng dễ tiêu</span>
+              <span class="spec-text" data-i18n-html="hero_spec_1">Giảm Lactose<br />Êm bụng dễ tiêu</span>
             </div>
             <div class="floating-spec spec-bottom">
               <span class="spec-badge-jp">🇯🇵 MADE IN JAPAN</span>
-              <span class="spec-text">Chứng nhận ATTP Nhật Bản</span>
+              <span class="spec-text" data-i18n="hero_spec_2">Chứng nhận ATTP Nhật Bản</span>
             </div>
           </div>
         </div>
@@ -436,58 +436,7 @@
           </div>
         </div>
 
-        <div class="reviews-grid">
-          <article class="review-card">
-            <div class="review-top">
-              <div class="stars">★★★★★</div>
-              <span class="verified-tag">✓ Đã mua hàng</span>
-            </div>
-            <p class="review-text">
-              "Mình hay bị đầy bụng khi uống whey thường nhưng chuyển sang V1 Pure Whey vị sữa chua thì cực kỳ êm bụng, tan nhanh không vón cục. Ship về Osaka đúng 1 ngày là nhận được!"
-            </p>
-            <div class="review-author">
-              <div class="avatar">MT</div>
-              <div>
-                <strong>Minh Tuấn · Osaka</strong>
-                <span>Đã mua: V1 Pure Whey Protein 1kg</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="review-card">
-            <div class="review-top">
-              <div class="stars">★★★★★</div>
-              <span class="verified-tag">✓ Đã mua hàng</span>
-            </div>
-            <p class="review-text">
-              "Combo V1 Mass + Omega + D3K2 dùng 2 tháng tăng được 4kg mà không bị tích mỡ bụng nhiều. Các bạn tư vấn bên SVFIT hỗ trợ thực đơn và lịch tập rất có tâm."
-            </p>
-            <div class="review-author">
-              <div class="avatar">ĐH</div>
-              <div>
-                <strong>Đức Huy · Tokyo</strong>
-                <span>Đã mua: Dinh dưỡng cho người gầy</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="review-card">
-            <div class="review-top">
-              <div class="stars">★★★★★</div>
-              <span class="verified-tag">✓ Đã mua hàng</span>
-            </div>
-            <p class="review-text">
-              "Mua bịch Grass-Fed 3kg kèm EAA+ tính ra rất kinh tế cho anh em đi làm ở Nhật. Vị dưa lưới thơm thanh, không bị ngọt gắt như mấy hãng Mỹ."
-            </p>
-            <div class="review-author">
-              <div class="avatar">QL</div>
-              <div>
-                <strong>Quốc Long · Nagoya</strong>
-                <span>Đã mua: Combo V1 Whey 3kg + EAA+</span>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
       </div>
     </section>
 
@@ -566,7 +515,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Liên hệ SVFIT 株式会社</h4>
+        <h4 data-i18n="footer_col_contact">Liên hệ SVFIT 株式会社</h4>
         <ul class="contact-list">
           <li>〒557-0014 大阪府大阪市西成区天下茶屋2-22-14</li>
           <li>Hotline: <a href="tel:08088444519">080-8844-4519</a></li>
@@ -584,7 +533,7 @@
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
         <p>© 2026 SVFIT 株式会社. All rights reserved.</p>
-        <p class="footer-note">UI/UX Redesign Concept — Tham khảo Gymshark, Myprotein, iHerb &amp; Coolmate</p>
+        <p class="footer-note" data-i18n="footer_note">UI/UX Redesign Concept — Tham khảo Gymshark, Myprotein, iHerb &amp; Coolmate</p>
       </div>
     </div>
   </footer>
@@ -632,23 +581,23 @@
       <button class="icon-btn modal-close" id="closeStoreModal" aria-label="Đóng">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
-      <span class="section-kicker text-accent">CHỌN KHU VỰC NHẬN HÀNG</span>
-      <h3 id="storeModalTitle">Bạn muốn giao hàng tại đâu?</h3>
-      <p class="modal-desc">Hệ thống sẽ tự động hiển thị đơn vị tiền tệ và phương thức vận chuyển phù hợp.</p>
+      <span class="section-kicker text-accent" data-i18n="modal_kicker">CHỌN KHU VỰC NHẬN HÀNG</span>
+      <h3 id="storeModalTitle" data-i18n="modal_title">Bạn muốn giao hàng tại đâu?</h3>
+      <p class="modal-desc" data-i18n="modal_desc">Hệ thống sẽ tự động hiển thị đơn vị tiền tệ và phương thức vận chuyển phù hợp.</p>
       <div class="store-modal-options">
         <button class="store-choice-btn active" data-choose-store="jp" type="button">
           <span class="choice-flag">🇯🇵</span>
           <span class="choice-info">
-            <strong>NHẬT BẢN (JPY ¥)</strong>
-            <small>Giao nhanh 24–48h · Hỗ trợ COD toàn quốc</small>
+            <strong data-i18n="modal_jp_title">NHẬT BẢN (JPY ¥)</strong>
+            <small data-i18n="modal_jp_desc">Giao nhanh 24–48h · Hỗ trợ COD toàn quốc</small>
           </span>
-          <span class="choice-badge">GỢI Ý</span>
+          <span class="choice-badge" data-i18n="modal_recommended">GỢI Ý</span>
         </button>
         <button class="store-choice-btn" data-choose-store="vn" type="button">
           <span class="choice-flag">🇻🇳</span>
           <span class="choice-info">
-            <strong>VIỆT NAM (VND ₫)</strong>
-            <small>Chính hãng nội địa Nhật · Giao toàn quốc</small>
+            <strong data-i18n="modal_vn_title">VIỆT NAM (VND ₫)</strong>
+            <small data-i18n="modal_vn_desc">Chính hãng nội địa Nhật · Giao toàn quốc</small>
           </span>
         </button>
       </div>

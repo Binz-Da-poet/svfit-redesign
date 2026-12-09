@@ -1,9 +1,17 @@
 // ============================================================================
 // SVFIT GYM — Redesigned Homepage Interactive Script
-// Real product catalog & assets from svfitshop.com
+// Complete 3-language (VI / JA / EN) localization + real svfitshop.com catalog
 // ============================================================================
 
 const JPY_TO_VND = 170; // Reference rate for Vietnam store preview
+
+const FLAVORS = {
+  melon: { vi: 'Dưa lưới', ja: 'メロン', en: 'Melon' },
+  milktea: { vi: 'Trà sữa', ja: '黒糖ミルクティー', en: 'Milk Tea' },
+  yogurt: { vi: 'Sữa chua', ja: 'ヨーグルト', en: 'Yogurt' },
+  chocolate: { vi: 'Socola', ja: 'チョコレート', en: 'Chocolate' },
+  lemon: { vi: 'Chanh', ja: 'レモン', en: 'Lemon' }
+};
 
 const I18N = {
   vi: {
@@ -33,6 +41,8 @@ const I18N = {
     hero_cta_primary: 'MUA NGAY',
     hero_cta_secondary: 'CHỌN THEO MỤC TIÊU',
     hero_proof: '<strong>4.9/5</strong> từ 1,240+ gymer tại Nhật Bản & Việt Nam',
+    hero_spec_1: 'Giảm Lactose<br />Êm bụng dễ tiêu',
+    hero_spec_2: 'Chứng nhận ATTP Nhật Bản',
     trust_1_t: '100% Chính Hãng Nhật',
     trust_1_d: 'Sản xuất & kiểm định nghiêm ngặt tại Nhật Bản',
     trust_2_t: 'Giao Nhanh 24–48h',
@@ -80,6 +90,7 @@ const I18N = {
     reviews_kicker: 'CỘNG ĐỒNG SVFIT',
     reviews_title: 'Khách hàng nói gì về SVFIT?',
     reviews_count: '(1,240+ đánh giá xác thực)',
+    verified_buyer: '✓ Đã mua hàng',
     blog_kicker: 'KIẾN THỨC TẬP LUYỆN & DINH DƯỠNG',
     blog_title: 'Chia sẻ từ SVFIT Shop',
     view_all_blog: 'Xem tất cả bài viết →',
@@ -97,6 +108,16 @@ const I18N = {
     footer_col_shop: 'Mua sắm',
     footer_all_products: 'Tất cả sản phẩm',
     footer_account: 'Tài khoản của tôi',
+    footer_col_contact: 'Liên hệ SVFIT 株式会社',
+    footer_note: 'UI/UX Redesign Concept — Tham khảo Gymshark, Myprotein, iHerb & Coolmate',
+    modal_kicker: 'CHỌN KHU VỰC NHẬN HÀNG',
+    modal_title: 'Bạn muốn giao hàng tại đâu?',
+    modal_desc: 'Hệ thống sẽ tự động hiển thị đơn vị tiền tệ và phương thức vận chuyển phù hợp.',
+    modal_jp_title: 'NHẬT BẢN (JPY ¥)',
+    modal_jp_desc: 'Giao nhanh 24–48h · Hỗ trợ COD toàn quốc',
+    modal_recommended: 'GỢI Ý',
+    modal_vn_title: 'VIỆT NAM (VND ₫)',
+    modal_vn_desc: 'Chính hãng nội địa Nhật · Giao toàn quốc',
     cart_title: 'Giỏ hàng của bạn',
     cart_coupon_placeholder: 'Nhập mã giảm giá (VD: SVFIT)',
     cart_apply: 'Áp dụng',
@@ -108,7 +129,16 @@ const I18N = {
     add_to_cart: 'Thêm vào giỏ',
     out_of_stock: 'Tạm hết hàng',
     flavor_prefix: 'Hương vị:',
-    toast_lang: 'Đã chuyển sang Tiếng Việt'
+    search_empty: 'Không tìm thấy sản phẩm cho',
+    toast_lang: 'Đã chuyển sang Tiếng Việt',
+    toast_store_jp: 'Đã chuyển sang Store Nhật Bản (JPY ¥)',
+    toast_store_vn: 'Đã chuyển sang Store Việt Nam (VND ₫)',
+    toast_wish_add: 'Đã thêm vào danh sách yêu thích ♥',
+    toast_wish_remove: 'Đã bỏ khỏi danh sách yêu thích',
+    toast_cart_added: 'Đã thêm vào giỏ hàng',
+    toast_coupon_ok: 'Áp dụng mã SVFIT thành công — Giảm 10%!',
+    toast_coupon_err: 'Mã chưa hợp lệ. Hãy thử nhập mã: SVFIT',
+    toast_newsletter: 'Đăng ký thành công! Mã giảm 10% (SVFIT) đã gửi tới'
   },
   ja: {
     page_title: 'SVFIT GYM — 日本品質フィットネスプロテイン | 公式ショップ',
@@ -137,6 +167,8 @@ const I18N = {
     hero_cta_primary: '今すぐ購入',
     hero_cta_secondary: '目的から選ぶ',
     hero_proof: '日本・ベトナムのトレーニー1,240名以上から <strong>4.9/5</strong> の高評価',
+    hero_spec_1: '乳糖99%カット<br />お腹に優しい',
+    hero_spec_2: '日本食品衛生認証取得',
     trust_1_t: '100% 国内製造・正規品',
     trust_1_d: '日本の厳格な品質基準で製造・検査済み',
     trust_2_t: '最短24〜48時間お届け',
@@ -184,6 +216,7 @@ const I18N = {
     reviews_kicker: 'SVFIT コミュニティ',
     reviews_title: 'お客様のレビュー',
     reviews_count: '(1,240件以上の購入者レビュー)',
+    verified_buyer: '✓ 購入確認済み',
     blog_kicker: 'トレーニング＆栄養コラム',
     blog_title: 'SVFIT Shop 最新記事',
     view_all_blog: 'すべての記事を読む →',
@@ -201,6 +234,16 @@ const I18N = {
     footer_col_shop: 'ショッピング',
     footer_all_products: 'すべての商品',
     footer_account: 'マイアカウント',
+    footer_col_contact: 'お問い合わせ · SVFIT 株式会社',
+    footer_note: 'UI/UX リデザインコンセプト — Gymshark・Myprotein・iHerb・Coolmate 参考',
+    modal_kicker: '配送エリアを選択',
+    modal_title: 'どちらの地域へお届けしますか？',
+    modal_desc: '選択した地域に合わせて通貨と配送方法が自動で切り替わります。',
+    modal_jp_title: '日本 (JPY ¥)',
+    modal_jp_desc: '24〜48時間スピード配送・全国代金引換（COD）対応',
+    modal_recommended: 'おすすめ',
+    modal_vn_title: 'ベトナム (VND ₫)',
+    modal_vn_desc: '日本国内正規品・ベトナム全国配送対応',
     cart_title: 'ショッピングカート',
     cart_coupon_placeholder: 'クーポンコード (例: SVFIT)',
     cart_apply: '適用',
@@ -212,7 +255,16 @@ const I18N = {
     add_to_cart: 'カートに追加',
     out_of_stock: '在庫切れ',
     flavor_prefix: 'フレーバー:',
-    toast_lang: '日本語に切り替えました'
+    search_empty: '該当する商品が見つかりません:',
+    toast_lang: '日本語に切り替えました',
+    toast_store_jp: '日本ストア (JPY ¥) に切り替えました',
+    toast_store_vn: 'ベトナムストア (VND ₫) に切り替えました',
+    toast_wish_add: 'お気に入りに追加しました ♥',
+    toast_wish_remove: 'お気に入りから削除しました',
+    toast_cart_added: 'カートに追加しました',
+    toast_coupon_ok: 'クーポン「SVFIT」を適用しました（10%OFF）！',
+    toast_coupon_err: '無効なコードです。「SVFIT」を入力してください',
+    toast_newsletter: '登録完了！10%OFFクーポン(SVFIT)を送信しました:'
   },
   en: {
     page_title: 'SVFIT GYM — Japanese Quality Fitness Supplements | Official Store',
@@ -241,6 +293,8 @@ const I18N = {
     hero_cta_primary: 'SHOP NOW',
     hero_cta_secondary: 'SHOP BY GOAL',
     hero_proof: 'Rated <strong>4.9/5</strong> by 1,240+ athletes in Japan & Vietnam',
+    hero_spec_1: 'Less Lactose<br />Easy Digestion',
+    hero_spec_2: 'Japan Food Safety Certified',
     trust_1_t: '100% Made in Japan',
     trust_1_d: 'Manufactured & tested under strict Japanese standards',
     trust_2_t: 'Fast 24–48h Delivery',
@@ -288,6 +342,7 @@ const I18N = {
     reviews_kicker: 'SVFIT COMMUNITY',
     reviews_title: 'What our customers say',
     reviews_count: '(1,240+ verified reviews)',
+    verified_buyer: '✓ Verified Buyer',
     blog_kicker: 'TRAINING & NUTRITION',
     blog_title: 'Latest from SVFIT Blog',
     view_all_blog: 'View all articles →',
@@ -305,6 +360,16 @@ const I18N = {
     footer_col_shop: 'Shop',
     footer_all_products: 'All Products',
     footer_account: 'My Account',
+    footer_col_contact: 'Contact SVFIT Inc.',
+    footer_note: 'UI/UX Redesign Concept — Inspired by Gymshark, Myprotein, iHerb & Coolmate',
+    modal_kicker: 'SELECT DELIVERY REGION',
+    modal_title: 'Where would you like your order shipped?',
+    modal_desc: 'Currency and shipping options will update automatically for your region.',
+    modal_jp_title: 'JAPAN (JPY ¥)',
+    modal_jp_desc: 'Fast 24–48h delivery · Nationwide Cash on Delivery',
+    modal_recommended: 'RECOMMENDED',
+    modal_vn_title: 'VIETNAM (VND ₫)',
+    modal_vn_desc: 'Authentic Japanese domestic stock · Nationwide delivery',
     cart_title: 'Your Cart',
     cart_coupon_placeholder: 'Promo code (e.g. SVFIT)',
     cart_apply: 'Apply',
@@ -316,133 +381,172 @@ const I18N = {
     add_to_cart: 'Add to Cart',
     out_of_stock: 'Out of Stock',
     flavor_prefix: 'Flavor:',
-    toast_lang: 'Switched language to English'
+    search_empty: 'No products found for',
+    toast_lang: 'Switched language to English',
+    toast_store_jp: 'Switched to Japan Store (JPY ¥)',
+    toast_store_vn: 'Switched to Vietnam Store (VND ₫)',
+    toast_wish_add: 'Added to Wishlist ♥',
+    toast_wish_remove: 'Removed from Wishlist',
+    toast_cart_added: 'Added to Cart',
+    toast_coupon_ok: 'Promo code SVFIT applied — 10% OFF!',
+    toast_coupon_err: 'Invalid code. Try entering: SVFIT',
+    toast_newsletter: 'Subscribed! 10% OFF code (SVFIT) sent to'
   }
 };
 
+// ============================================================================
+// Localized Product Catalog (VI / JA / EN)
+// ============================================================================
 const PRODUCTS = [
-  // --- DEALS & BEST SELLERS ---
   {
     id: 'combo-whey-eaa',
     sections: ['deals', 'whey'],
-    title: 'COMBO V1 WHEY PROTEIN 3KG + V1 EAA+ – Hỗ Trợ Tăng Cơ, Phục Hồi',
+    title: {
+      vi: 'COMBO V1 WHEY PROTEIN 3KG + V1 EAA+ – Hỗ Trợ Tăng Cơ, Phục Hồi',
+      ja: 'V1 ホエイプロテイン 3kg + V1 EAA+ お得セット（筋肥大・リカバリー）',
+      en: 'COMBO V1 Whey Protein 3kg + V1 EAA+ – Muscle Growth & Recovery'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2026/10/5f43a3db-6a86-4272-aa56-2a6754b646e0-800x800.png',
     url: 'https://svfitshop.com/cua-hang/combo-tiet-kiem/combo-v1-whey-protein-3kg-v1-eaa-ho-tro-tang-co-phuc-hoi/',
     priceJpy: 20500,
     oldPriceJpy: 23000,
-    badge: '-11%',
+    badge: { vi: '-11%', ja: '-11%', en: '-11%' },
     badgeType: 'sale',
     rating: 4.9,
     reviews: 142,
-    spec: 'Combo 3kg + EAA+',
-    flavors: ['Dưa lưới', 'Trà sữa', 'Sữa chua'],
+    spec: { vi: 'Combo 3kg + EAA+', ja: '3kg + EAA+ セット', en: '3kg + EAA+ Bundle' },
+    flavors: ['melon', 'milktea', 'yogurt'],
     inStock: true
   },
   {
     id: 'combo-tang-can-tiet-kiem',
     sections: ['deals', 'mass'],
-    title: 'Combo Tăng Cân Tăng Cơ Tiết Kiệm Cùng V1 Nutrition',
+    title: {
+      vi: 'Combo Tăng Cân Tăng Cơ Tiết Kiệm Cùng V1 Nutrition',
+      ja: 'V1 Nutrition 増量＆筋肥大 バリューセット',
+      en: 'V1 Nutrition Lean Bulk & Muscle Value Bundle'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2024/11/V1-PRO-33-800x671.png',
     url: 'https://svfitshop.com/cua-hang/sua-tang-can/tang-can-tang-co-nac-cung-v1-nutrition/',
     priceJpy: 28500,
     oldPriceJpy: 31860,
-    badge: '-11%',
+    badge: { vi: '-11%', ja: '-11%', en: '-11%' },
     badgeType: 'sale',
     rating: 5.0,
     reviews: 96,
-    spec: 'Combo Tiết Kiệm',
-    flavors: ['Socola', 'Trà sữa'],
+    spec: { vi: 'Combo Tiết Kiệm', ja: 'お得セット', en: 'Value Bundle' },
+    flavors: ['chocolate', 'milktea'],
     inStock: true
   },
   {
     id: 'shaker-700ml',
     sections: ['deals'],
-    title: 'Bình Lắc Thể Thao Shaker 700ml Chống Rò Rỉ',
+    title: {
+      vi: 'Bình Lắc Thể Thao Shaker 700ml Chống Rò Rỉ',
+      ja: 'スポーツプロテインシェイカー 700ml（漏れ防止設計）',
+      en: 'Leak-Proof Gym Protein Shaker 700ml'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2017/10/Anh-dang-web-15-800x671.png',
     url: 'https://svfitshop.com/cua-hang/quan-ao-phu-kien/myprotein-shaker-700ml/',
     priceJpy: 1000,
     oldPriceJpy: 1500,
-    badge: '-33%',
+    badge: { vi: '-33%', ja: '-33%', en: '-33%' },
     badgeType: 'sale',
     rating: 4.8,
     reviews: 215,
-    spec: '700ml · BPA Free',
+    spec: { vi: '700ml · BPA Free', ja: '700ml · BPAフリー', en: '700ml · BPA Free' },
     flavors: [],
     inStock: true
   },
   {
     id: 'v1-whey-grass-fed-3kg',
     sections: ['deals', 'whey'],
-    title: 'V1 Whey Protein Grass-Fed 3kg (100 Servings) – Made In Japan',
+    title: {
+      vi: 'V1 Whey Protein Grass-Fed 3kg (100 Servings) – Made In Japan',
+      ja: 'V1 グラスフェッド ホエイプロテイン 3kg（約100食分・国内製造）',
+      en: 'V1 Grass-Fed Whey Protein 3kg (100 Servings) – Made In Japan'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2020/09/V1-PRO-5-800x671.png',
     url: 'https://svfitshop.com/cua-hang/whey-protein/v1-whey-protein-grass-fed-3kg-100serving-made-in-japan/',
     priceJpy: 17480,
     oldPriceJpy: null,
-    badge: 'BÁN CHẠY',
+    badge: { vi: 'BÁN CHẠY', ja: '人気No.1', en: 'BEST SELLER' },
     badgeType: 'best',
     rating: 4.9,
     reviews: 318,
-    spec: '3kg · 100 lần dùng',
-    flavors: ['Dưa lưới', 'Sữa chua', 'Trà sữa'],
+    spec: { vi: '3kg · 100 lần dùng', ja: '3kg · 約100食分', en: '3kg · 100 servings' },
+    flavors: ['melon', 'yogurt', 'milktea'],
     inStock: true
   },
-
-  // --- WHEY PROTEIN ---
   {
     id: 'v1-pure-whey-1kg',
     sections: ['whey'],
-    title: 'V1 Pure Whey Protein 1kg – Giảm 99% Lactose – Sản Xuất Tại Nhật Bản',
+    title: {
+      vi: 'V1 Pure Whey Protein 1kg – Giảm 99% Lactose – Sản Xuất Tại Nhật Bản',
+      ja: 'V1 ピュアホエイプロテイン 1kg（乳糖99%カット・国内製造）',
+      en: 'V1 Pure Whey Protein 1kg – 99% Less Lactose – Made In Japan'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2026/10/V1-PURE-YOGURT-800x671.png',
     url: 'https://svfitshop.com/cua-hang/whey-protein/v1-pure-whey-protein-1kg-giam-99-lactose-san-xuat-tai-nhat-ban/',
     priceJpy: 7130,
     oldPriceJpy: null,
-    badge: '99% ÍT LACTOSE',
+    badge: { vi: '99% ÍT LACTOSE', ja: '乳糖99%カット', en: '99% LESS LACTOSE' },
     badgeType: 'best',
     rating: 4.9,
     reviews: 184,
-    spec: '1kg · 33 lần dùng',
-    flavors: ['Sữa chua', 'Dưa lưới'],
+    spec: { vi: '1kg · 33 lần dùng', ja: '1kg · 約33食分', en: '1kg · 33 servings' },
+    flavors: ['yogurt', 'melon'],
     inStock: true
   },
   {
     id: 'v1-whey-grass-fed-900g',
     sections: ['whey'],
-    title: 'V1 Whey Protein Grass-Fed 900g (30 Servings) – Made In Japan',
+    title: {
+      vi: 'V1 Whey Protein Grass-Fed 900g (30 Servings) – Made In Japan',
+      ja: 'V1 グラスフェッド ホエイプロテイン 900g（約30食分・国内製造）',
+      en: 'V1 Grass-Fed Whey Protein 900g (30 Servings) – Made In Japan'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2026/09/59-1-800x671.png',
     url: 'https://svfitshop.com/cua-hang/whey-protein/v1-whey-protein-grass-fed-900g-30servings-made-in-japan/',
     priceJpy: 6580,
     oldPriceJpy: null,
-    badge: 'GRASS-FED',
+    badge: { vi: 'GRASS-FED', ja: 'グラスフェッド', en: 'GRASS-FED' },
     badgeType: 'best',
     rating: 4.9,
     reviews: 127,
-    spec: '900g · 30 lần dùng',
-    flavors: ['Trà sữa', 'Dưa lưới', 'Sữa chua'],
+    spec: { vi: '900g · 30 lần dùng', ja: '900g · 約30食分', en: '900g · 30 servings' },
+    flavors: ['milktea', 'melon', 'yogurt'],
     inStock: true
   },
-
-  // --- MASS GAINER (4 in-stock + 3 optional out-of-stock) ---
   {
     id: 'dinh-duong-nguoi-gay',
     sections: ['mass'],
-    title: 'Dinh Dưỡng Cho Người Gầy (V1 Mass + Omega + D3K2)',
+    title: {
+      vi: 'Dinh Dưỡng Cho Người Gầy (V1 Mass + Omega + D3K2)',
+      ja: '細身の方のための増量栄養セット（V1 Mass + オメガ3 + D3K2）',
+      en: 'Hardgainer Nutrition Stack (V1 Mass + Omega-3 + D3K2)'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2026/06/Anh-dang-web-47-800x671.png',
     url: 'https://svfitshop.com/cua-hang/sua-tang-can/dinh-duong-cho-nguoi-gay-v1-mass-omega-d3k2/',
     priceJpy: 16400,
     priceMaxJpy: 17300,
     oldPriceJpy: null,
-    badge: 'BÁN CHẠY',
+    badge: { vi: 'BÁN CHẠY', ja: '人気No.1', en: 'BEST SELLER' },
     badgeType: 'best',
     rating: 4.9,
     reviews: 112,
-    spec: 'Combo 3 món',
-    flavors: ['Socola', 'Chanh'],
+    spec: { vi: 'Combo 3 món', ja: '3点セット', en: '3-Item Stack' },
+    flavors: ['chocolate', 'lemon'],
     inStock: true
   },
   {
     id: 'combo-tang-can-khoe-manh',
     sections: ['mass'],
-    title: 'Combo Tăng Cân Khỏe Mạnh (V1 Mass + Omega 200v + ZMA)',
+    title: {
+      vi: 'Combo Tăng Cân Khỏe Mạnh (V1 Mass + Omega 200v + ZMA)',
+      ja: '健康増量セット（V1 Mass + オメガ3 200粒 + ZMA）',
+      en: 'Healthy Weight Gain Stack (V1 Mass + Omega 200caps + ZMA)'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2023/10/Anh-dang-web-48-800x671.png',
     url: 'https://svfitshop.com/cua-hang/sua-tang-can/set-tang-can-cho-nguoi-gay-v1-mass-omega-200v-zma/',
     priceJpy: 18900,
@@ -451,103 +555,179 @@ const PRODUCTS = [
     badgeType: null,
     rating: 4.8,
     reviews: 74,
-    spec: 'Mass + Omega + ZMA',
-    flavors: ['Socola'],
+    spec: { vi: 'Mass + Omega + ZMA', ja: 'Mass + オメガ + ZMA', en: 'Mass + Omega + ZMA' },
+    flavors: ['chocolate'],
     inStock: true
   },
   {
     id: 'v1-mass-gainer-3kg',
     sections: ['mass'],
-    title: 'V1 Mass Gainer 3kg – Siêu Tăng Cân Tăng Cơ Nạc Số 1 Nhật Bản',
+    title: {
+      vi: 'V1 Mass Gainer 3kg – Siêu Tăng Cân Tăng Cơ Nạc Số 1 Nhật Bản',
+      ja: 'V1 マスゲイナー 3kg – 日本品質バルクアップ増量プロテイン',
+      en: 'V1 Mass Gainer 3kg – Clean Bulking & Lean Mass Formula'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2026/06/Anh-dang-web-6-800x671.png',
     url: 'https://svfitshop.com/cua-hang/sua-tang-can/v1-mass-gainer-3kg/',
     priceJpy: 8900,
     oldPriceJpy: null,
-    badge: 'MADE IN JAPAN',
+    badge: { vi: 'MADE IN JAPAN', ja: '国内製造', en: 'MADE IN JAPAN' },
     badgeType: 'best',
     rating: 4.9,
     reviews: 203,
-    spec: '3kg · Giàu Calo',
-    flavors: ['Socola', 'Trà sữa'],
+    spec: { vi: '3kg · Giàu Calo', ja: '3kg · 高カロリー', en: '3kg · High Calorie' },
+    flavors: ['chocolate', 'milktea'],
     inStock: true
   },
   {
     id: 'bo-sung-nac-oos',
     sections: ['mass'],
-    title: 'Bổ Sung Dinh Dưỡng – Cải Thiện Hấp Thu (V1 Mass + Omega 200v + NAC 100v)',
+    title: {
+      vi: 'Bổ Sung Dinh Dưỡng – Cải Thiện Hấp Thu (V1 Mass + Omega 200v + NAC 100v)',
+      ja: '吸収サポート栄養セット（V1 Mass + オメガ3 200粒 + NAC 100粒）',
+      en: 'Nutrient Absorption Stack (V1 Mass + Omega 200caps + NAC 100caps)'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2023/04/Anh-dang-web-1-1-800x671.png',
     url: 'https://svfitshop.com/cua-hang/sua-tang-can/set-tang-can-cung-v1/',
     priceJpy: 16800,
     oldPriceJpy: null,
-    badge: 'HẾT HÀNG',
+    badge: { vi: 'HẾT HÀNG', ja: '在庫切れ', en: 'OUT OF STOCK' },
     badgeType: 'oos',
     rating: 4.8,
     reviews: 41,
-    spec: 'Combo 3 món',
+    spec: { vi: 'Combo 3 món', ja: '3点セット', en: '3-Item Stack' },
     flavors: [],
     inStock: false
   },
   {
     id: 'myprotein-malto-oos',
     sections: ['mass'],
-    title: 'Myprotein Maltodextrin Carbs Bổ Sung Tinh Bột Giúp Tăng Cân Nhanh 2,5Kg',
+    title: {
+      vi: 'Myprotein Maltodextrin Carbs Bổ Sung Tinh Bột Giúp Tăng Cân Nhanh 2,5Kg',
+      ja: 'Myprotein マルトデキストリン 糖質カーボパウダー 2.5kg',
+      en: 'Myprotein Maltodextrin Fast-Digesting Carbs 2.5kg'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2023/01/e71c4f0d-9c12-4a78-84bc-a70205ae16e4-800x670.png',
     url: 'https://svfitshop.com/cua-hang/sua-tang-can/myprotein-maltodextrin-carbs-bo-sung-tinh-bot-giup-tang-can-nhanh-25kg/',
     priceJpy: 6000,
     oldPriceJpy: null,
-    badge: 'HẾT HÀNG',
+    badge: { vi: 'HẾT HÀNG', ja: '在庫切れ', en: 'OUT OF STOCK' },
     badgeType: 'oos',
     rating: 4.7,
     reviews: 33,
-    spec: '2.5kg · Carbs',
+    spec: { vi: '2.5kg · Carbs', ja: '2.5kg · カーボ', en: '2.5kg · Carbs' },
     flavors: [],
     inStock: false
   },
   {
     id: 'combo-tai-nha-oos',
     sections: ['mass'],
-    title: 'Combo Tăng Cân & Tập Luyện Tại Nhà (V1 Mass + Omega + V1 EAA + Dây)',
+    title: {
+      vi: 'Combo Tăng Cân & Tập Luyện Tại Nhà (V1 Mass + Omega + V1 EAA + Dây)',
+      ja: '自宅トレ＆増量フルセット（V1 Mass + オメガ3 + V1 EAA + チューブ）',
+      en: 'Home Workout & Bulking Bundle (V1 Mass + Omega + EAA + Band)'
+    },
     image: 'https://svfitshop.com/wp-content/uploads/2022/12/Anh-dang-web-4-800x671.png',
     url: 'https://svfitshop.com/cua-hang/sua-tang-can/combo-tang-can-tap-luyen-tai-nha-v1-mass-omega-v1-eaa-day/',
     priceJpy: 20000,
     oldPriceJpy: 22280,
-    badge: 'HẾT HÀNG',
+    badge: { vi: 'HẾT HÀNG', ja: '在庫切れ', en: 'OUT OF STOCK' },
     badgeType: 'oos',
     rating: 4.9,
     reviews: 52,
-    spec: 'Combo 4 món',
+    spec: { vi: 'Combo 4 món', ja: '4点セット', en: '4-Item Bundle' },
     flavors: [],
     inStock: false
   }
 ];
 
-// Blog posts — fixed missing thumbnails for the 2 October 2026 articles!
+const REVIEWS = [
+  {
+    avatar: 'MT',
+    author: { vi: 'Minh Tuấn · Osaka', ja: 'ミン・トゥアン · 大阪', en: 'Minh Tuan · Osaka' },
+    bought: {
+      vi: 'Đã mua: V1 Pure Whey Protein 1kg',
+      ja: '購入商品: V1 ピュアホエイプロテイン 1kg',
+      en: 'Purchased: V1 Pure Whey Protein 1kg'
+    },
+    text: {
+      vi: '"Mình hay bị đầy bụng khi uống whey thường nhưng chuyển sang V1 Pure Whey vị sữa chua thì cực kỳ êm bụng, tan nhanh không vón cục. Ship về Osaka đúng 1 ngày là nhận được!"',
+      ja: '「普通のホエイはお腹が張りやすいのですが、V1ピュアホエイのヨーグルト味は乳糖99%カットでお腹に優しく、ダマにならずすぐ溶けます。大阪まで翌日に届きました！」',
+      en: '"Regular whey always gave me bloating, but V1 Pure Whey Yogurt is super gentle on my stomach and mixes effortlessly. Arrived in Osaka the very next day!"'
+    }
+  },
+  {
+    avatar: 'ĐH',
+    author: { vi: 'Đức Huy · Tokyo', ja: 'ドゥック・フイ · 東京', en: 'Duc Huy · Tokyo' },
+    bought: {
+      vi: 'Đã mua: Dinh dưỡng cho người gầy',
+      ja: '購入商品: 細身の方のための増量栄養セット',
+      en: 'Purchased: Hardgainer Nutrition Stack'
+    },
+    text: {
+      vi: '"Combo V1 Mass + Omega + D3K2 dùng 2 tháng tăng được 4kg mà không bị tích mỡ bụng nhiều. Các bạn tư vấn bên SVFIT hỗ trợ thực đơn và lịch tập rất có tâm."',
+      ja: '「V1 Mass＋オメガ3＋D3K2のセットを2ヶ月続けて、余計な脂肪をつけずに4kg増量できました。SVFITのスタッフさんが食事メニューも丁寧に相談に乗ってくれて安心です。」',
+      en: '"Used the V1 Mass + Omega + D3K2 stack for 2 months and gained 4kg of lean weight. The SVFIT team also gave me a super helpful meal and workout plan."'
+    }
+  },
+  {
+    avatar: 'QL',
+    author: { vi: 'Quốc Long · Nagoya', ja: 'クオック・ロン · 名古屋', en: 'Quoc Long · Nagoya' },
+    bought: {
+      vi: 'Đã mua: Combo V1 Whey 3kg + EAA+',
+      ja: '購入商品: V1 ホエイ 3kg + EAA+ セット',
+      en: 'Purchased: Combo V1 Whey 3kg + EAA+'
+    },
+    text: {
+      vi: '"Mua bịch Grass-Fed 3kg kèm EAA+ tính ra rất kinh tế cho anh em đi làm ở Nhật. Vị dưa lưới thơm thanh, không bị ngọt gắt như mấy hãng Mỹ."',
+      ja: '「グラスフェッド3kgとEAA+のセットはコスパ抜群。メロン味は甘すぎずすっきりしていて、海外ブランドより断然飲みやすいです。」',
+      en: '"The 3kg Grass-Fed + EAA+ bundle is amazing value in Japan. The Melon flavor is light and refreshing — not overly sweet like many US brands."'
+    }
+  }
+];
+
 const BLOG_POSTS = [
   {
-    title: 'Whey Grass-Fed là gì? Khác gì whey thông thường?',
-    date: '9 Tháng 10, 2026',
-    category: 'Kiến thức Whey',
+    title: {
+      vi: 'Whey Grass-Fed là gì? Khác gì whey thông thường?',
+      ja: 'グラスフェッドホエイとは？通常のホエイプロテインとの違いを解説',
+      en: 'What Is Grass-Fed Whey? How It Differs From Regular Whey'
+    },
+    date: { vi: '9 Tháng 10, 2026', ja: '2026年10月9日', en: 'Oct 9, 2026' },
+    category: { vi: 'Kiến thức Whey', ja: 'ホエイ基礎知識', en: 'Whey Guide' },
     image: 'https://svfitshop.com/wp-content/uploads/2020/09/589423f7-7682-4964-9a18-9e82a0338116-1024x1024.png',
     link: 'https://svfitshop.com/whey-grass-fed-la-gi-khac-gi-whey-thong-thuong/'
   },
   {
-    title: 'Combo V1 Protein + EAA+ giá ưu đãi tại SVFITSHOP',
-    date: '9 Tháng 10, 2026',
-    category: 'Khuyến mãi Nhật Bản',
+    title: {
+      vi: 'Combo V1 Protein + EAA+ giá ưu đãi tại SVFITSHOP',
+      ja: '【期間限定】V1プロテイン＋EAA+ お得セットキャンペーン',
+      en: 'Special Offer: V1 Protein + EAA+ Value Bundle at SVFITSHOP'
+    },
+    date: { vi: '9 Tháng 10, 2026', ja: '2026年10月9日', en: 'Oct 9, 2026' },
+    category: { vi: 'Khuyến mãi Nhật Bản', ja: '日本限定セール', en: 'Japan Deals' },
     image: 'https://svfitshop.com/wp-content/uploads/2026/10/5f43a3db-6a86-4272-aa56-2a6754b646e0-800x800.png',
     link: 'https://svfitshop.com/combo-v1-protein-eaa-khuyen-mai-thang-10/'
   },
   {
-    title: 'Probiotics – Lợi khuẩn đường ruột và những điều gymer nên biết',
-    date: '21 Tháng 10, 2023',
-    category: 'Dinh dưỡng',
+    title: {
+      vi: 'Probiotics – Lợi khuẩn đường ruột và những điều gymer nên biết',
+      ja: 'プロバイオティクス（善玉菌）と筋トレ・栄養吸収の関係',
+      en: 'Probiotics & Gut Health: What Every Athlete Needs to Know'
+    },
+    date: { vi: '21 Tháng 10, 2023', ja: '2023年10月21日', en: 'Oct 21, 2023' },
+    category: { vi: 'Dinh dưỡng', ja: '栄養コラム', en: 'Nutrition' },
     image: 'https://svfitshop.com/wp-content/uploads/2017/10/multivitamin-90v-nutri.jpg',
     link: 'https://svfitshop.com/probiotics-loi-khuan-va-nhung-dieu-nen-biet/'
   },
   {
-    title: 'V1 Mass Gainer đạt chứng nhận Hiệp hội thanh tra vệ sinh ATTP Nhật Bản',
-    date: '21 Tháng 10, 2023',
-    category: 'Chứng nhận chất lượng',
+    title: {
+      vi: 'V1 Mass Gainer đạt chứng nhận Hiệp hội thanh tra vệ sinh ATTP Nhật Bản',
+      ja: 'V1 Mass Gainer が日本食品衛生検査協会の品質認証を取得',
+      en: 'V1 Mass Gainer Certified by Japan Food Sanitation Inspection Association'
+    },
+    date: { vi: '21 Tháng 10, 2023', ja: '2023年10月21日', en: 'Oct 21, 2023' },
+    category: { vi: 'Chứng nhận chất lượng', ja: '品質認証', en: 'Quality Certified' },
     image: 'https://svfitshop.com/wp-content/uploads/2022/10/V1-MASS-LEMON-NUTRI--768x644.png',
     link: 'https://svfitshop.com/v1-mass-gainer-duoc-hiep-hoi-thanh-tra-ve-sinh-an-toan-thuc-pham-nhat-ban-cap-va-chung-nhan/'
   }
@@ -566,13 +746,24 @@ const state = {
   showOosMass: false
 };
 
+// ============================================================================
+// Helpers
+// ============================================================================
 function t(key) {
   return (I18N[state.lang] && I18N[state.lang][key]) || I18N.vi[key] || key;
 }
 
-// ============================================================================
-// Helpers
-// ============================================================================
+function loc(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[state.lang] || obj.vi || '';
+}
+
+function flavorLabel(flavorKey) {
+  if (!flavorKey) return '';
+  return FLAVORS[flavorKey] ? loc(FLAVORS[flavorKey]) : flavorKey;
+}
+
 function formatPrice(jpy) {
   if (state.store === 'vn') {
     const vnd = Math.round((jpy * JPY_TO_VND) / 1000) * 1000;
@@ -633,19 +824,23 @@ function applyLanguage() {
 function renderProductCard(p) {
   const isWished = state.wishlist.has(p.id);
   const chosenFlavor = state.selectedFlavors[p.id] || (p.flavors[0] || '');
+  const title = loc(p.title);
+  const badgeText = loc(p.badge);
+  const specText = loc(p.spec);
+
   const priceText = p.priceMaxJpy
     ? `${formatPrice(p.priceJpy)} – ${formatPrice(p.priceMaxJpy)}`
     : formatPrice(p.priceJpy);
 
-  const badgeHtml = p.badge
-    ? `<span class="product-badge ${p.badgeType === 'best' ? 'badge-best' : p.badgeType === 'oos' ? 'badge-oos' : ''}">${p.badge}</span>`
+  const badgeHtml = badgeText
+    ? `<span class="product-badge ${p.badgeType === 'best' ? 'badge-best' : p.badgeType === 'oos' ? 'badge-oos' : ''}">${badgeText}</span>`
     : '';
 
   const flavorsHtml = p.flavors.length
-    ? `<div class="flavor-row" role="group" aria-label="Chọn hương vị">
+    ? `<div class="flavor-row" role="group">
         ${p.flavors
           .map(
-            (f) => `<button type="button" class="flavor-chip ${chosenFlavor === f ? 'active' : ''}" data-product-id="${p.id}" data-flavor="${f}">${f}</button>`
+            (fKey) => `<button type="button" class="flavor-chip ${chosenFlavor === fKey ? 'active' : ''}" data-product-id="${p.id}" data-flavor="${fKey}">${flavorLabel(fKey)}</button>`
           )
           .join('')}
       </div>`
@@ -655,10 +850,10 @@ function renderProductCard(p) {
     <article class="product-card ${p.inStock ? '' : 'is-oos'}">
       <div class="product-media">
         <a href="${p.url}" target="_blank" rel="noopener">
-          <img src="${p.image}" alt="${p.title}" loading="lazy" />
+          <img src="${p.image}" alt="${title}" loading="lazy" />
         </a>
         ${badgeHtml}
-        <button class="wish-btn ${isWished ? 'active' : ''}" type="button" data-wish-id="${p.id}" aria-label="Yêu thích ${p.title}">
+        <button class="wish-btn ${isWished ? 'active' : ''}" type="button" data-wish-id="${p.id}" aria-label="${title}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
@@ -667,10 +862,10 @@ function renderProductCard(p) {
       <div class="product-body">
         <div class="product-meta">
           <span class="product-rating"><span class="star">★</span> ${p.rating.toFixed(1)} <span class="muted">(${p.reviews})</span></span>
-          <span class="product-spec-pill">${p.spec}</span>
+          <span class="product-spec-pill">${specText}</span>
         </div>
         <h3 class="product-title">
-          <a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>
+          <a href="${p.url}" target="_blank" rel="noopener">${title}</a>
         </h3>
         ${flavorsHtml}
         <div class="product-price-row">
@@ -700,18 +895,37 @@ function renderAllSections() {
   document.getElementById('wheyGrid').innerHTML = whey.map(renderProductCard).join('');
   document.getElementById('massGrid').innerHTML = mass.map(renderProductCard).join('');
 
+  document.getElementById('reviewsGrid').innerHTML = REVIEWS.map(
+    (r) => `
+      <article class="review-card">
+        <div class="review-top">
+          <div class="stars">★★★★★</div>
+          <span class="verified-tag">${t('verified_buyer')}</span>
+        </div>
+        <p class="review-text">${loc(r.text)}</p>
+        <div class="review-author">
+          <div class="avatar">${r.avatar}</div>
+          <div>
+            <strong>${loc(r.author)}</strong>
+            <span>${loc(r.bought)}</span>
+          </div>
+        </div>
+      </article>
+    `
+  ).join('');
+
   document.getElementById('blogGrid').innerHTML = BLOG_POSTS.map(
     (post) => `
       <article class="blog-card">
         <a href="${post.link}" target="_blank" rel="noopener" class="blog-thumb">
-          <img src="${post.image}" alt="${post.title}" loading="lazy" />
+          <img src="${post.image}" alt="${loc(post.title)}" loading="lazy" />
         </a>
         <div class="blog-body">
-          <span class="blog-cat">${post.category}</span>
+          <span class="blog-cat">${loc(post.category)}</span>
           <h3 class="blog-title">
-            <a href="${post.link}" target="_blank" rel="noopener">${post.title}</a>
+            <a href="${post.link}" target="_blank" rel="noopener">${loc(post.title)}</a>
           </h3>
-          <span class="blog-date">${post.date}</span>
+          <span class="blog-date">${loc(post.date)}</span>
         </div>
       </article>
     `
@@ -725,6 +939,11 @@ function renderStoreUI() {
   document.getElementById('trustShippingNote').textContent = isJP
     ? t('trust_2_jp')
     : t('trust_2_vn');
+
+  const mobileJp = document.getElementById('mobileStoreJp');
+  const mobileVn = document.getElementById('mobileStoreVn');
+  if (mobileJp) mobileJp.textContent = `🇯🇵 ${t('store_jp')}`;
+  if (mobileVn) mobileVn.textContent = `🇻🇳 ${t('store_vn')}`;
 
   document.querySelectorAll('[data-store], [data-choose-store]').forEach((btn) => {
     const val = btn.dataset.store || btn.dataset.chooseStore;
@@ -757,17 +976,18 @@ function renderCart() {
     .map((item, idx) => {
       const product = PRODUCTS.find((p) => p.id === item.id);
       if (!product) return '';
+      const pTitle = loc(product.title);
       return `
         <div class="cart-item">
-          <img src="${product.image}" alt="${product.title}" />
+          <img src="${product.image}" alt="${pTitle}" />
           <div class="cart-item-info">
-            <div class="cart-item-title">${product.title}</div>
-            ${item.flavor ? `<div class="cart-item-flavor">${t('flavor_prefix')} ${item.flavor}</div>` : ''}
+            <div class="cart-item-title">${pTitle}</div>
+            ${item.flavor ? `<div class="cart-item-flavor">${t('flavor_prefix')} ${flavorLabel(item.flavor)}</div>` : ''}
             <div class="cart-item-bottom">
               <div class="qty-control">
-                <button type="button" data-qty-delta="-1" data-cart-idx="${idx}" aria-label="Giảm số lượng">−</button>
+                <button type="button" data-qty-delta="-1" data-cart-idx="${idx}" aria-label="-">−</button>
                 <span>${item.qty}</span>
-                <button type="button" data-qty-delta="1" data-cart-idx="${idx}" aria-label="Tăng số lượng">+</button>
+                <button type="button" data-qty-delta="1" data-cart-idx="${idx}" aria-label="+">+</button>
               </div>
               <strong>${formatPrice(product.priceJpy * item.qty)}</strong>
             </div>
@@ -800,11 +1020,7 @@ function setStore(storeCode) {
   renderStoreUI();
   renderAllSections();
   renderCart();
-  showToast(
-    storeCode === 'jp'
-      ? 'Đã chuyển sang Store Nhật Bản (JPY ¥)'
-      : 'Đã chuyển sang Store Việt Nam (VND ₫)'
-  );
+  showToast(storeCode === 'jp' ? t('toast_store_jp') : t('toast_store_vn'));
 }
 
 function openCart() {
@@ -834,17 +1050,17 @@ function closeMobileNav() {
 }
 
 function bindEvents() {
-  // Delegated product card clicks (Wishlist, Flavor, Add to Cart)
+  // Delegated product card clicks
   document.addEventListener('click', (e) => {
     const wishBtn = e.target.closest('[data-wish-id]');
     if (wishBtn) {
       const id = wishBtn.dataset.wishId;
       if (state.wishlist.has(id)) {
         state.wishlist.delete(id);
-        showToast('Đã bỏ khỏi danh sách yêu thích');
+        showToast(t('toast_wish_remove'));
       } else {
         state.wishlist.add(id);
-        showToast('Đã thêm vào danh sách yêu thích ♥');
+        showToast(t('toast_wish_add'));
       }
       saveState();
       renderAllSections();
@@ -874,7 +1090,7 @@ function bindEvents() {
       saveState();
       renderCart();
       openCart();
-      showToast(`Đã thêm "${product.title.slice(0, 32)}..." vào giỏ`);
+      showToast(t('toast_cart_added'));
       return;
     }
 
@@ -942,9 +1158,9 @@ function bindEvents() {
     if (val === 'SVFIT' || val === 'SVFITSHOP') {
       state.couponApplied = true;
       renderCart();
-      showToast('Áp dụng mã SVFIT thành công — Giảm 10%!');
+      showToast(t('toast_coupon_ok'));
     } else {
-      showToast('Mã chưa hợp lệ. Hãy thử nhập mã: SVFIT');
+      showToast(t('toast_coupon_err'));
     }
   });
 
@@ -991,7 +1207,7 @@ function bindEvents() {
     });
   });
 
-  // Live Search (Desktop + Mobile)
+  // Live Search (Matches across VI / JA / EN product titles)
   const searchInput = document.getElementById('searchInput');
   const searchDropdown = document.getElementById('searchDropdown');
 
@@ -1001,18 +1217,22 @@ function bindEvents() {
       searchDropdown.hidden = true;
       return;
     }
-    const matches = PRODUCTS.filter((p) => p.title.toLowerCase().includes(q)).slice(0, 5);
+    const matches = PRODUCTS.filter((p) => {
+      const hay = `${p.title.vi} ${p.title.ja} ${p.title.en}`.toLowerCase();
+      return hay.includes(q);
+    }).slice(0, 5);
+
     if (matches.length === 0) {
-      searchDropdown.innerHTML = `<div class="search-empty">Không tìm thấy sản phẩm cho "${query}"</div>`;
+      searchDropdown.innerHTML = `<div class="search-empty">${t('search_empty')} "${query}"</div>`;
     } else {
       searchDropdown.innerHTML = matches
         .map(
           (p) => `
           <a href="${p.url}" target="_blank" rel="noopener" class="search-result-item">
-            <img src="${p.image}" alt="${p.title}" />
+            <img src="${p.image}" alt="${loc(p.title)}" />
             <div class="search-result-info">
-              <div class="search-result-title">${p.title}</div>
-              <div class="search-result-price">${formatPrice(p.priceJpy)} ${p.inStock ? '' : '· Hết hàng'}</div>
+              <div class="search-result-title">${loc(p.title)}</div>
+              <div class="search-result-price">${formatPrice(p.priceJpy)} ${p.inStock ? '' : '· ' + t('out_of_stock')}</div>
             </div>
           </a>
         `
@@ -1031,7 +1251,6 @@ function bindEvents() {
     if (e.key === 'Enter') {
       e.preventDefault();
       document.getElementById('deals-section').scrollIntoView({ behavior: 'smooth' });
-      showToast(`Đang tìm: ${e.target.value}`);
     }
   });
 
@@ -1039,7 +1258,7 @@ function bindEvents() {
   document.getElementById('newsletterForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const input = document.getElementById('newsletterEmail');
-    showToast(`Đăng ký thành công! Mã giảm 10% (SVFIT) đã gửi tới ${input.value}`);
+    showToast(`${t('toast_newsletter')} ${input.value}`);
     input.value = '';
   });
 
